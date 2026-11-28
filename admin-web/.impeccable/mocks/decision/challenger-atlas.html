@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Atlas de preguntas</title>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--n:#0D1A2A;--n2:#132538;--chalk:#E9EFF3;--mut:#AFC0CD;--grid:rgba(233,239,243,.08);--coral:#F0907E;--cyan:#73C1D7;--b7:#40637D}
+*{box-sizing:border-box;margin:0}
+body{width:1440px;height:900px;overflow:hidden;background:var(--n);font-family:"Familjen Grotesk",sans-serif;color:var(--chalk);display:grid;grid-template-columns:1fr 440px}
+.map{position:relative;background:repeating-linear-gradient(0deg,var(--grid) 0 1px,transparent 1px 90px),repeating-linear-gradient(90deg,var(--grid) 0 1px,transparent 1px 90px)}
+header{position:absolute;left:40px;top:28px;right:40px;display:flex;align-items:center;gap:14px}
+header .t{font-size:14px;color:var(--mut)}
+h1{position:absolute;left:40px;bottom:40px;font-size:44px;line-height:1.05;font-weight:600;letter-spacing:-.02em}
+h1 small{display:block;font-size:15px;font-weight:400;color:var(--mut);margin-top:10px;letter-spacing:0}
+.s{position:absolute;border-radius:50%;background:var(--chalk)}
+.ring{position:absolute;border-radius:50%;border:2px solid var(--coral)}
+.con{position:absolute;height:1px;background:rgba(233,239,243,.28);transform-origin:left}
+.lab{position:absolute;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.tip{position:absolute;font-size:13px;color:var(--coral)}
+aside{background:var(--n2);border-left:1px solid rgba(233,239,243,.1);padding:28px;display:flex;flex-direction:column;gap:14px}
+.in{height:44px;border-radius:12px;border:1px solid rgba(233,239,243,.18);display:flex;align-items:center;padding:0 14px;color:var(--mut);font-size:14px}
+.ficha{border-radius:16px;border:1px solid rgba(240,144,126,.5);padding:18px}
+.ficha .m{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--coral)}
+.ficha h3{font-size:19px;margin-top:6px}.ficha p{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.5}
+.ix{display:flex;flex-direction:column}
+.ix div{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(233,239,243,.08);font-size:14px}
+.ix span{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--mut)}
+.acts{display:flex;gap:8px;margin-top:auto}
+.b{flex:1;height:42px;border-radius:12px;border:1px solid rgba(233,239,243,.18);display:grid;place-items:center;font-size:14px}
+.b.p{background:var(--coral);border-color:var(--coral);color:#3a1a12;font-weight:600}
+</style></head><body>
+<section class="map">
+ <header><svg height="22" viewBox="0 0 294.19 62.96" fill="#E9EFF3"><path d="M52.37,40.4c6.23,0,11.28,5.05,11.28,11.28,0,6.23-5.05,11.28-11.28,11.28-6.23,0-11.28-5.05-11.28-11.28s5.05-11.28,11.28-11.28"/><path d="M11.31,0c6.25,0,11.31,5.06,11.31,11.31,0,6.25-5.07,11.31-11.31,11.31C5.07,22.63,0,17.56,0,11.31,0,5.06,5.07,0,11.31,0"/><path d="M12.77,62.87c5.08-.62,9.17-4.72,9.8-9.8.7-6.37,3.35-12.35,7.88-16.88l5.73-5.73c4.58-4.58,10.7-7.15,17.15-7.72,4.95-.71,8.91-4.72,9.55-9.68.96-7.39-5.23-13.63-12.61-12.74-5.01.6-9.09,4.6-9.8,9.6-.75,6.17-3.43,11.94-7.83,16.33l-6.27,6.27c-4.54,4.54-10.55,7.19-16.93,7.89-5.08.62-9.19,4.72-9.81,9.8-.9,7.36,5.28,13.55,12.65,12.65"/><text x="80" y="54" font-family="Georgia" font-size="58">Prebel</text></svg><span class="t">Gestión Humana · Atlas de la base de conocimiento</span></header>
+ <div class="con" style="left:250px;top:250px;width:150px;transform:rotate(20deg)"></div>
+ <div class="con" style="left:390px;top:300px;width:120px;transform:rotate(-35deg)"></div>
+ <div class="con" style="left:600px;top:430px;width:170px;transform:rotate(15deg)"></div>
+ <div class="con" style="left:760px;top:475px;width:110px;transform:rotate(60deg)"></div>
+ <div class="con" style="left:330px;top:560px;width:160px;transform:rotate(-10deg)"></div>
+ <div class="s" style="left:244px;top:244px;width:12px;height:12px"></div>
+ <div class="s" style="left:386px;top:296px;width:9px;height:9px"></div>
+ <div class="s" style="left:500px;top:226px;width:14px;height:14px"></div>
+ <div class="ring" style="left:488px;top:214px;width:38px;height:38px"></div>
+ <span class="tip" style="left:536px;top:222px">GH-023 · vacaciones en dinero</span>
+ <div class="s" style="left:596px;top:426px;width:10px;height:10px"></div>
+ <div class="s" style="left:760px;top:470px;width:13px;height:13px"></div>
+ <div class="s" style="left:812px;top:566px;width:8px;height:8px"></div>
+ <div class="s" style="left:326px;top:556px;width:11px;height:11px"></div>
+ <div class="s" style="left:484px;top:528px;width:7px;height:7px"></div>
+ <div class="s" style="left:880px;top:220px;width:6px;height:6px"></div>
+ <div class="s" style="left:690px;top:300px;width:5px;height:5px"></div>
+ <div class="s" style="left:180px;top:420px;width:6px;height:6px"></div>
+ <span class="lab" style="left:250px;top:212px">Vacaciones</span>
+ <span class="lab" style="left:640px;top:396px">Nómina</span>
+ <span class="lab" style="left:320px;top:590px">Seguridad y salud</span>
+ <h1>50 preguntas, 16 constelaciones.<small>Las preguntas parecidas quedan cerca: así las encuentra el bot.</small></h1>
+</section>
+<aside>
+ <div class="in">Buscar en el atlas…</div>
+ <div class="ficha"><div class="m">GH-023 · VACACIONES · SELECCIONADA</div><h3>¿Puedo recibir mis vacaciones en dinero?</h3><p>Sí, pero solo una parte. Por acuerdo con la empresa se puede compensar en dinero hasta la mitad; la otra mitad debes disfrutarla en tiempo.</p></div>
+ <div class="ix">
+  <div>Vacaciones<span>4</span></div><div>Nómina<span>8</span></div><div>Seguridad y salud<span>5</span></div><div>Permisos<span>4</span></div><div>Retiro<span>4</span></div><div>Beneficios<span>4</span></div><div>Cesantías<span>3</span></div>
+ </div>
+ <div class="acts"><span class="b">Editar</span><span class="b">Importar</span><span class="b p">+ Nueva</span></div>
+</aside>
+</body></html>

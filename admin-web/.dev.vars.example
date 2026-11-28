@@ -1,0 +1,7 @@
+# Copia este archivo como .dev.vars SOLO para pruebas locales (npm run dev).
+# .dev.vars nunca se sube: está en .gitignore.
+QDRANT_URL=https://TU-CLUSTER.cloud.qdrant.io:6333
+QDRANT_API_KEY=pega-aqui-la-api-key-de-qdrant
+GEMINI_API_KEY=pega-aqui-la-api-key-de-gemini
+# Dirección del chat público del Flujo 3 de n8n (Chat Trigger, modo webhook):
+N8N_CHAT_URL=https://TU-N8N/webhook/ID-DEL-CHAT/chat

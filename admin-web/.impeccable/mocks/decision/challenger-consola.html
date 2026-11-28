@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Consola de operaciones</title>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--g0:#0E1317;--g1:#12181D;--g2:#1D252C;--g3:#2A343C;--line:#2C3740;--txt:#E3E9ED;--mut:#9AABB7;--b7:#40637D;--b6:#5B87A6;--cyan:#73C1D7;--coral:#F0907E;--sage:#5FA390}
+*{box-sizing:border-box;margin:0}
+body{width:1440px;height:900px;overflow:hidden;background:var(--g1);font-family:"Familjen Grotesk",sans-serif;color:var(--txt);display:grid;grid-template-rows:56px 1fr}
+header{display:flex;align-items:center;gap:14px;padding:0 20px;border-bottom:1px solid var(--line);background:var(--g0)}
+header .t{font-size:14px;color:var(--mut)}
+header .st{margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--sage)}
+.grid{display:grid;grid-template-columns:240px 1fr 460px;min-height:0}
+nav{border-right:1px solid var(--line);padding:16px 10px}
+.h{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);padding:8px 10px}
+.c{display:flex;justify-content:space-between;padding:8px 10px;border-radius:8px;font-size:14px;color:var(--mut)}
+.c b{font-family:"JetBrains Mono",monospace;font-weight:500;font-size:12px}
+.c.on{background:var(--g2);color:var(--txt);box-shadow:inset 2px 0 0 var(--cyan)}
+.mid{display:flex;flex-direction:column;min-width:0}
+.bar{display:flex;gap:8px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.in{flex:1;height:38px;border-radius:8px;background:var(--g0);border:1px solid var(--line);display:flex;align-items:center;padding:0 12px;font-size:14px;color:var(--mut)}
+.b{height:38px;padding:0 14px;border-radius:8px;border:1px solid var(--line);display:flex;align-items:center;font-size:13px}
+.b.p{background:var(--coral);border-color:var(--coral);color:#3a1a12;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);padding:10px 16px;border-bottom:1px solid var(--line);font-weight:500}
+td{padding:11px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+td.code{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--b6);width:90px}
+td.cat{color:var(--mut);font-size:13px;width:150px}
+td.date{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--mut);width:110px}
+tr.sel td{background:var(--g2)}tr.sel td:first-child{box-shadow:inset 2px 0 0 var(--cyan)}
+aside{border-left:1px solid var(--line);background:var(--g0);padding:18px;display:flex;flex-direction:column;gap:14px}
+label{font-size:12px;color:var(--mut);display:grid;gap:6px}
+.f{border-radius:8px;border:1px solid var(--line);background:var(--g1);padding:10px 12px;font-size:14px;color:var(--txt);line-height:1.5}
+.f.big{height:220px}
+.act{display:flex;gap:8px;margin-top:auto;align-items:center}
+.del{margin-right:auto;height:36px;padding:0 12px;border-radius:8px;border:1px solid #6b3a33;color:#f2b0a3;font-size:13px;display:flex;align-items:center}
+.ok{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--sage)}
+</style></head><body>
+<header>
+ <svg height="20" viewBox="0 0 294.19 62.96" fill="#E3E9ED"><path d="M52.37,40.4c6.23,0,11.28,5.05,11.28,11.28,0,6.23-5.05,11.28-11.28,11.28-6.23,0-11.28-5.05-11.28-11.28s5.05-11.28,11.28-11.28"/><path d="M11.31,0c6.25,0,11.31,5.06,11.31,11.31,0,6.25-5.07,11.31-11.31,11.31C5.07,22.63,0,17.56,0,11.31,0,5.06,5.07,0,11.31,0"/><path d="M12.77,62.87c5.08-.62,9.17-4.72,9.8-9.8.7-6.37,3.35-12.35,7.88-16.88l5.73-5.73c4.58-4.58,10.7-7.15,17.15-7.72,4.95-.71,8.91-4.72,9.55-9.68.96-7.39-5.23-13.63-12.61-12.74-5.01.6-9.09,4.6-9.8,9.6-.75,6.17-3.43,11.94-7.83,16.33l-6.27,6.27c-4.54,4.54-10.55,7.19-16.93,7.89-5.08.62-9.19,4.72-9.81,9.8-.9,7.36,5.28,13.55,12.65,12.65"/><text x="80" y="54" font-family="Georgia" font-size="58">Prebel</text></svg>
+ <span class="t">/ Gestión Humana / Base de conocimiento</span><span class="st">● qdrant · gestion_humana · 50 registros</span>
+</header>
+<div class="grid">
+ <nav><div class="h">Categorías</div>
+  <div class="c on">Todas<b>50</b></div><div class="c">Nómina<b>8</b></div><div class="c">Seguridad y salud<b>5</b></div><div class="c">Vacaciones<b>4</b></div><div class="c">Permisos<b>4</b></div><div class="c">Retiro<b>4</b></div><div class="c">Beneficios<b>4</b></div><div class="c">Seguridad social<b>3</b></div><div class="c">Cesantías<b>3</b></div><div class="c">Licencias<b>3</b></div><div class="c">Certificados<b>2</b></div><div class="c">Incapacidades<b>2</b></div><div class="c">Contratación<b>2</b></div>
+ </nav>
+ <section class="mid">
+  <div class="bar"><div class="in">Buscar…</div><div class="b">Importar</div><div class="b">Exportar</div><div class="b p">+ Nueva</div></div>
+  <table><thead><tr><th>Código</th><th>Pregunta</th><th>Categoría</th><th>Actualizada</th></tr></thead><tbody>
+   <tr><td class="code">GH-001</td><td>¿Cómo solicito mis vacaciones?</td><td class="cat">Vacaciones</td><td class="date">20 nov</td></tr>
+   <tr><td class="code">GH-002</td><td>¿Cuántos días de vacaciones tengo al año?</td><td class="cat">Vacaciones</td><td class="date">20 nov</td></tr>
+   <tr class="sel"><td class="code">GH-023</td><td>¿Puedo recibir mis vacaciones en dinero?</td><td class="cat">Vacaciones</td><td class="date">20 nov</td></tr>
+   <tr><td class="code">GH-007</td><td>¿Cuándo pagan la nómina?</td><td class="cat">Nómina</td><td class="date">20 nov</td></tr>
+   <tr><td class="code">GH-026</td><td>¿Cómo se reportan y pagan las horas extras y los recargos?</td><td class="cat">Nómina</td><td class="date">20 nov</td></tr>
+   <tr><td class="code">GH-027</td><td>¿Qué descuentos aparecen en mi desprendible de nómina?</td><td class="cat">Nómina</td><td class="date">20 nov</td></tr>
+   <tr><td class="code">GH-030</td><td>¿Puedo solicitar un adelanto de nómina?</td><td class="cat">Nómina</td><td class="date">20 nov</td></tr>
+   <tr><td class="code">GH-014</td><td>¿Qué hago si sufro un accidente de trabajo?</td><td class="cat">Seguridad y salud</td><td class="date">20 nov</td></tr>
+   <tr><td class="code">GH-036</td><td>¿Cuándo entregan la dotación de uniforme y calzado?</td><td class="cat">Seguridad y salud</td><td class="date">20 nov</td></tr>
+   <tr><td class="code">GH-041</td><td>¿Cómo presento mi renuncia?</td><td class="cat">Retiro</td><td class="date">20 nov</td></tr>
+   <tr><td class="code">GH-047</td><td>¿Cuánto dura el período de prueba?</td><td class="cat">Contratación</td><td class="date">20 nov</td></tr>
+  </tbody></table>
+ </section>
+ <aside><div class="h" style="padding:0">Editar · GH-023</div>
+  <label>Pregunta<div class="f">¿Puedo recibir mis vacaciones en dinero?</div></label>
+  <label>Respuesta<div class="f big">Sí, pero solo una parte. Por acuerdo con la empresa se puede compensar en dinero hasta la mitad de las vacaciones; la otra mitad debes disfrutarla en tiempo. Solicítalo por escrito a Gestión Humana al momento de pedir tus vacaciones.</div></label>
+  <label>Categoría<div class="f">Vacaciones</div></label>
+  <div class="act"><span class="del">Borrar</span><span class="ok">guardado</span><span class="b p">Guardar</span></div>
+ </aside>
+</div>
+</body></html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Panel clásico</title>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--b7:#40637D;--b8:#2E4A5E;--txt:#1F2A33;--mut:#55606B;--line:#E2E7EB;--bg:#F6F8F9;--coral:#F0907E}
+*{box-sizing:border-box;margin:0}
+body{width:1440px;height:900px;overflow:hidden;font-family:"Familjen Grotesk",sans-serif;color:var(--txt);display:grid;grid-template-columns:260px 1fr;background:var(--bg)}
+nav{background:var(--b7);color:#fff;padding:28px 20px;display:flex;flex-direction:column;gap:6px}
+nav .i{padding:10px 12px;border-radius:10px;font-size:15px;color:#DCE6ED}
+nav .i.on{background:rgba(255,255,255,.14);color:#fff;font-weight:600}
+main{padding:32px 40px;display:flex;flex-direction:column;gap:20px}
+.top{display:flex;align-items:center;gap:12px}
+h1{font-size:28px;font-weight:700}
+.btn{height:42px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:#fff;display:flex;align-items:center;font-size:14px}
+.btn.p{background:var(--coral);border-color:var(--coral);color:#3a1a12;font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.card small{color:var(--mut);font-size:13px}.card b{display:block;font-size:30px;margin-top:4px;color:var(--b7)}
+.tbl{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.f{display:flex;gap:10px;padding:14px;border-bottom:1px solid var(--line)}
+.in{flex:1;height:40px;border:1px solid var(--line);border-radius:10px;display:flex;align-items:center;padding:0 12px;color:var(--mut);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;padding:12px 16px;color:var(--mut);font-weight:600;font-size:13px;border-bottom:1px solid var(--line);background:var(--bg)}
+td{padding:12px 16px;border-bottom:1px solid var(--line)}
+td.a{color:var(--b7);font-weight:600;white-space:nowrap}
+</style></head><body>
+<nav>
+ <svg height="28" viewBox="0 0 294.19 62.96" fill="#fff" style="margin:0 0 24px 8px"><path d="M52.37,40.4c6.23,0,11.28,5.05,11.28,11.28,0,6.23-5.05,11.28-11.28,11.28-6.23,0-11.28-5.05-11.28-11.28s5.05-11.28,11.28-11.28"/><path d="M11.31,0c6.25,0,11.31,5.06,11.31,11.31,0,6.25-5.07,11.31-11.31,11.31C5.07,22.63,0,17.56,0,11.31,0,5.06,5.07,0,11.31,0"/><path d="M12.77,62.87c5.08-.62,9.17-4.72,9.8-9.8.7-6.37,3.35-12.35,7.88-16.88l5.73-5.73c4.58-4.58,10.7-7.15,17.15-7.72,4.95-.71,8.91-4.72,9.55-9.68.96-7.39-5.23-13.63-12.61-12.74-5.01.6-9.09,4.6-9.8,9.6-.75,6.17-3.43,11.94-7.83,16.33l-6.27,6.27c-4.54,4.54-10.55,7.19-16.93,7.89-5.08.62-9.19,4.72-9.81,9.8-.9,7.36,5.28,13.55,12.65,12.65"/><text x="80" y="54" font-family="Georgia" font-size="58">Prebel</text></svg>
+ <span class="i on">Preguntas</span><span class="i">Importar</span><span class="i">Exportar</span><span class="i">Ayuda</span>
+</nav>
+<main>
+ <div class="top"><h1>Base de conocimiento</h1><span style="flex:1"></span><span class="btn">Importar Excel</span><span class="btn p">+ Nueva pregunta</span></div>
+ <div class="cards"><div class="card"><small>Preguntas</small><b>50</b></div><div class="card"><small>Categorías</small><b>16</b></div><div class="card"><small>Última actualización</small><b style="font-size:22px">Hoy, 9:42</b></div></div>
+ <div class="tbl"><div class="f"><span class="in">Buscar…</span><span class="btn">Todas las categorías</span></div>
+  <table><thead><tr><th>Pregunta</th><th>Categoría</th><th>Actualizada</th><th></th></tr></thead><tbody>
+   <tr><td>¿Cómo solicito mis vacaciones?</td><td>Vacaciones</td><td>20 nov 2026</td><td class="a">Editar · Borrar</td></tr>
+   <tr><td>¿Cuántos días de vacaciones tengo al año?</td><td>Vacaciones</td><td>20 nov 2026</td><td class="a">Editar · Borrar</td></tr>
+   <tr><td>¿Cuándo pagan la nómina?</td><td>Nómina</td><td>20 nov 2026</td><td class="a">Editar · Borrar</td></tr>
+   <tr><td>¿Qué hago si me incapacitan?</td><td>Incapacidades</td><td>20 nov 2026</td><td class="a">Editar · Borrar</td></tr>
+   <tr><td>¿Cómo presento mi renuncia?</td><td>Retiro</td><td>20 nov 2026</td><td class="a">Editar · Borrar</td></tr>
+   <tr><td>¿Cuánto dura el período de prueba?</td><td>Contratación</td><td>20 nov 2026</td><td class="a">Editar · Borrar</td></tr>
+  </tbody></table></div>
+</main>
+</body></html>

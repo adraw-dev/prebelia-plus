@@ -1,0 +1,258 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-20T00:00:00Z",
+  "title": "Design System: Quantia · Base de conocimiento · Prebel",
+  "extensions": {
+    "themes": {
+      "attribute": "html[data-theme]",
+      "values": { "light": "Día", "dark": "Noche" },
+      "storageKey": "gh-tema",
+      "default": "prefers-color-scheme, resolved before first paint",
+      "note": "Día tokens are the unprefixed frontmatter keys; Noche tokens are the noche-* keys. Both are emitted as the same CSS custom property names (--ground, --deep, --coral ...). Keys without a noche-* twin (on-deep, warn-text-dia, header-mark, status-live, carne-*, lanyard-*, clip-*, bubble-*) are either identical in both themes or fixed literals."
+    },
+    "colorimetry": {
+      "rule": "60·30·10",
+      "sixty": "ground / noche-ground: page and work area.",
+      "thirty": "deep, deep-2: the header (solid deep) plus the carné column gradient (165deg, deep-2 0% to deep 62%), forming an 'L'; closed category selector (Noche deep-2) and its selected option, table headers, toasts, editor header, hovered code chip.",
+      "ten": "coral: primary action, headline accent word and its underline, category selector count pill (both themes) and selected-option count (Día), notice info icon, lanyard, carné back, editor code chip, row chevron, progress fill, drop-target stroke, :focus-visible, ::selection."
+    },
+    "colorMeta": {
+      "ground": { "role": "neutral", "displayName": "Tinted Ground (60%)", "canonical": "#D3DFE8", "cssVar": "--ground", "tonalRamp": ["#07121A", "#0F2130", "#1C3647", "#46607A", "#9FB4C3", "#C4D3DE", "#D3DFE8", "#EEF3F7"] },
+      "ground-2": { "role": "neutral", "displayName": "Ground-2", "canonical": "#C4D3DE", "cssVar": "--ground-2", "note": "Defined in both themes but unused since the folder tabs were removed." },
+      "panel": { "role": "neutral", "displayName": "Panel", "canonical": "#FFFFFF", "cssVar": "--panel" },
+      "panel-2": { "role": "neutral", "displayName": "Recessed Panel", "canonical": "#EEF3F7", "cssVar": "--panel-2" },
+      "line": { "role": "neutral", "displayName": "Hairline", "canonical": "#C6D4DE", "cssVar": "--line" },
+      "line-strong": { "role": "neutral", "displayName": "Control Stroke", "canonical": "#9FB4C3", "cssVar": "--line-strong" },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#0F1E28", "cssVar": "--ink", "tonalRamp": ["#0F1E28", "#2B4355", "#46607A", "#97B1C2", "#C3D5E1", "#C6D4DE", "#EAF2F7", "#F2F7FA"] },
+      "ink-2": { "role": "neutral", "displayName": "Secondary Ink", "canonical": "#2B4355", "cssVar": "--ink-2" },
+      "ink-3": { "role": "neutral", "displayName": "Meta Ink", "canonical": "#46607A", "cssVar": "--ink-3" },
+      "brand": { "role": "primary", "displayName": "Prebel Blue", "canonical": "#40637D", "cssVar": "--brand", "tonalRamp": ["#07121A", "#1F3445", "#2B4A60", "#40637D", "#84B6D6", "#A8CDE4", "#D3E1EB", "#EEF3F7"] },
+      "brand-ink": { "role": "primary", "displayName": "Manual Ink Blue", "canonical": "#2B4A60", "cssVar": "--brand-ink" },
+      "brand-soft": { "role": "primary", "displayName": "Blue Mist", "canonical": "#D3E1EB", "cssVar": "--brand-soft" },
+      "deep": { "role": "primary", "displayName": "Deep Prebel Blue (30%)", "canonical": "#1F3445", "cssVar": "--deep", "tonalRamp": ["#07121A", "#123048", "#1F3445", "#1E4A68", "#34546B", "#40637D", "#C3D5E2", "#F2F7FA"] },
+      "deep-2": { "role": "primary", "displayName": "Deep Prebel Blue, lit", "canonical": "#34546B", "cssVar": "--deep-2" },
+      "on-deep": { "role": "neutral", "displayName": "On Deep", "canonical": "#F2F7FA", "cssVar": "--on-deep" },
+      "on-deep-2": { "role": "neutral", "displayName": "On Deep, secondary", "canonical": "#C3D5E2", "cssVar": "--on-deep-2" },
+      "coral": { "role": "secondary", "displayName": "Prebel Coral (10%)", "canonical": "#F0907E", "cssVar": "--coral", "tonalRamp": ["#2B120C", "#3A170F", "#7A3426", "#D97461", "#EC7A64", "#F0907E", "#F6A994", "#FBE3DD"] },
+      "coral-hover": { "role": "secondary", "displayName": "Coral Hover", "canonical": "#EC7A64", "cssVar": "--coral-hover" },
+      "on-coral": { "role": "secondary", "displayName": "On Coral", "canonical": "#3A170F", "cssVar": "--on-coral" },
+      "ok": { "role": "tertiary", "displayName": "Saved Green", "canonical": "#24745B", "cssVar": "--ok", "tonalRamp": ["#12352A", "#1A5543", "#24745B", "#3E9478", "#5FA390", "#6CC9A6", "#A9DCC8", "#D9EFE6"] },
+      "warn": { "role": "tertiary", "displayName": "Unsaved Amber", "canonical": "#7A5200", "cssVar": "--warn", "tonalRamp": ["#3A2E14", "#5A3D00", "#7A5200", "#8A5A00", "#D29E35", "#F0C46A", "#F8DDA3", "#FFF2D6"] },
+      "warn-text-dia": { "role": "tertiary", "displayName": "Unsaved Amber, rendered (Día)", "canonical": "#8A5A00", "note": "Documented exception: :root[data-theme=light] .guardado.sucio overrides --warn with this literal. Drift; should be folded into --warn." },
+      "danger": { "role": "tertiary", "displayName": "Delete Red", "canonical": "#B3261E", "cssVar": "--danger", "tonalRamp": ["#3A1B19", "#6E1913", "#B3261E", "#D4463D", "#E9685E", "#F68B80", "#F8BDB7", "#FBE4E1"] },
+      "scrim": { "role": "neutral", "displayName": "Scrim", "canonical": "rgba(10, 22, 31, .5)", "cssVar": "--scrim", "note": "Noche rgba(2, 6, 10, .7); backdrop blur 3px." },
+      "header-mark": { "role": "neutral", "displayName": "Header Mark White", "canonical": "#FFFFFF", "note": "Fixed literal: the Prebel wordmark on the deep header, both themes. Divider is white .22; theme-switch track white .08 with white .16 stroke." },
+      "status-live": { "role": "tertiary", "displayName": "Live Status Green", "canonical": "#6CC9A6", "note": "Fixed literal: connected dot and its pulse ring on the deep header, both themes." },
+      "noche-ground": { "role": "neutral", "displayName": "Blue Night Ground", "canonical": "#07121A", "cssVar": "--ground (Noche)" },
+      "noche-brand": { "role": "primary", "displayName": "Night Prebel Blue", "canonical": "#84B6D6", "cssVar": "--brand (Noche)" },
+      "noche-deep": { "role": "primary", "displayName": "Night Deep Blue", "canonical": "#123048", "cssVar": "--deep (Noche)" },
+      "noche-on-brand": { "role": "neutral", "displayName": "On Brand (Noche)", "canonical": "#07121A", "note": "Documented exception: literal text colour on brand fills in Noche (selected category option and its count, hovered code chip). Equals noche-ground." },
+      "carne-face": { "role": "neutral", "displayName": "Carné Face", "canonical": "#FFFFFF", "note": "Printed; fixed across themes; dimmed to brightness(.95) in Noche." },
+      "carne-ink": { "role": "neutral", "displayName": "Carné Ink", "canonical": "#10202A", "note": "Card text and barcode." },
+      "carne-label": { "role": "neutral", "displayName": "Carné Caption Ink", "canonical": "#46607A" },
+      "carne-band": { "role": "primary", "displayName": "Carné Band", "canonical": "#40637D", "note": "Band, figures, photo isotype, mobile logo tile." },
+      "carne-photo": { "role": "neutral", "displayName": "Carné Photo Window", "canonical": "#EAF0F4" },
+      "carne-slot": { "role": "neutral", "displayName": "Carné Slot", "canonical": "#E2EAF0" },
+      "carne-edge": { "role": "neutral", "displayName": "Carné Plastic Edge", "canonical": "#AFC1CE", "note": "translateZ -3px." },
+      "carne-edge-deep": { "role": "neutral", "displayName": "Carné Plastic Edge Deep", "canonical": "#8FA5B5", "note": "translateZ -6px." },
+      "carne-back-ink": { "role": "neutral", "displayName": "Carné Back Ink", "canonical": "#22394A", "note": "64px figure and wordmark on the coral back." },
+      "lanyard-seam": { "role": "secondary", "displayName": "Lanyard Seam", "canonical": "#D97461", "note": "Lanyard edges and clip tab." },
+      "clip-body": { "role": "neutral", "displayName": "Clip Body", "canonical": "#C9D5DE" },
+      "clip-shade": { "role": "neutral", "displayName": "Clip Shade", "canonical": "#AEBDC8" },
+      "clip-slot": { "role": "neutral", "displayName": "Clip Slot", "canonical": "#7E909C" },
+      "bubble-cyan": { "role": "neutral", "displayName": "Isotype Bubble Cyan", "canonical": "#73C1D7", "note": "Drifting circle, opacity .12." },
+      "bubble-sky": { "role": "neutral", "displayName": "Isotype Bubble Sky", "canonical": "#84B6D6", "note": "Drifting circle, opacity .10." }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Carné column headline only; one word in coral. 30px below 1100px (display-md), 24px on phones." },
+      "display-md": { "displayName": "Display, medium", "purpose": "Column headline between 760 and 1099px." },
+      "wordmark": { "displayName": "Quantia Wordmark", "purpose": "Nunito 900, 'Quantia' in the header lockup only, in on-deep." },
+      "figure-xl": { "displayName": "Figure XL", "purpose": "Count on the carné's coral back." },
+      "figure": { "displayName": "Figure", "purpose": "Counts on the carné face." },
+      "headline-back": { "displayName": "Headline, back", "purpose": "'Acabo de aprender' on the carné back." },
+      "headline": { "displayName": "Headline", "purpose": "Name on the carné." },
+      "area-title": { "displayName": "Area Title", "purpose": "'Preguntas' in the toolbar (26px); its mono counts tick up over 0.7s." },
+      "title": { "displayName": "Title", "purpose": "Dialog and editor titles." },
+      "empty-title": { "displayName": "Empty Title", "purpose": "Empty-state heading." },
+      "figure-sm": { "displayName": "Figure SM", "purpose": "Short carné values (date, channel); name on the mobile carné strip." },
+      "row-title": { "displayName": "Row Title", "purpose": "Question titles in list rows." },
+      "body": { "displayName": "Body", "purpose": "Default text and inputs; tnum on." },
+      "label": { "displayName": "Label", "purpose": "Buttons, category options, form labels, header subtitle, toasts." },
+      "caption-lg": { "displayName": "Caption, large", "purpose": "Answer previews and notices." },
+      "caption": { "displayName": "Caption", "purpose": "Hints, summary, connection state, compact buttons, tables." },
+      "hint": { "displayName": "Hint", "purpose": "Keyboard-shortcut line in the editor footer." },
+      "tag": { "displayName": "Tag", "purpose": "Category and status tags; carné captions." },
+      "code": { "displayName": "Code", "purpose": "GH-### codes and category counts." },
+      "code-sm": { "displayName": "Code SM", "purpose": "Character counter, kbd, GH-BOT serial." }
+    },
+    "shadows": [
+      { "name": "shadow-1", "value": "0 1px 2px rgba(15, 30, 40, .08), 0 10px 26px rgba(15, 30, 40, .09)", "valueNoche": "0 1px 2px rgba(0, 0, 0, .4), 0 12px 28px rgba(0, 0, 0, .3)", "purpose": "Question sheet, notices; buttons on hover." },
+      { "name": "selector-hover", "value": "0 8px 22px rgba(15, 30, 40, .22)", "purpose": "Closed category selector on hover (with a 1px lift)." },
+      { "name": "selector-list", "value": "0 24px 60px rgba(4, 14, 22, .28)", "purpose": "Open category list popover." },
+      { "name": "header", "value": "0 1px 0 rgba(255, 255, 255, .06), 0 6px 18px rgba(4, 14, 22, .18)", "purpose": "Deep header edge and drop." },
+      { "name": "shadow-card", "value": "-24px 40px 60px rgba(4, 14, 22, .45), -6px 10px 18px rgba(4, 14, 22, .3)", "valueNoche": "-26px 42px 70px rgba(0, 0, 0, .6), -6px 10px 20px rgba(0, 0, 0, .4)", "purpose": "Hanging carné; light from upper right." },
+      { "name": "floor", "value": "radial-gradient(closest-side, rgba(3, 10, 16, .55), transparent); filter: blur(7px)", "purpose": "Ellipse under the carné; scales with it." },
+      { "name": "dialog", "value": "0 40px 100px rgba(0, 0, 0, .35)", "purpose": "All modal dialogs." },
+      { "name": "toast", "value": "0 12px 30px rgba(0, 0, 0, .3)", "purpose": "Toasts." },
+      { "name": "carne-strip", "value": "0 12px 26px rgba(4, 14, 22, .35)", "purpose": "Mobile carné strip." },
+      { "name": "aprendi-pill", "value": "0 4px 12px rgba(4, 14, 22, .3)", "purpose": "Mobile aprendí pill." },
+      { "name": "carne-slot", "value": "inset 0 1px 2px rgba(0, 0, 0, .25)", "purpose": "Punched slot on the carné." },
+      { "name": "kbd", "value": "0 1px 0 var(--line-strong)", "purpose": "Key caps." },
+      { "name": "focus-halo", "value": "0 0 0 3px var(--brand-soft)", "purpose": "Focused inputs, with a brand stroke." },
+      { "name": "sheen", "value": "linear-gradient(115deg, transparent, rgba(255, 255, 255, .85) at --sx, transparent); mix-blend-mode: soft-light", "purpose": "Carné sheen tracking the tilt." },
+      { "name": "close-on-deep-hover", "value": "background rgba(255, 255, 255, .12)", "purpose": "Close button hover in the editor's deep header." }
+    ],
+    "motion": [
+      { "name": "ease-settle", "value": "cubic-bezier(.2, .9, .2, 1)", "purpose": "Anything arriving: row entry, dialog open, category list, selector chevron, toast, aprendí pill." },
+      { "name": "carne-flip", "value": "transform 1.3s cubic-bezier(.45, 0, .2, 1); hold 3400ms; swing kick +0.4 on flip", "purpose": "Slow, calm flip to the coral back after save or import, then return." },
+      { "name": "carne-tilt", "value": "rotateX 5deg / rotateY -16deg rest; pointer adds up to ±14deg Y and ±7deg X; follow ease 0.035 per frame; requestAnimationFrame", "purpose": "Gentle live tilt and sheen; off under reduced motion, off-screen, on phones. Calm by intent (softened from ±34/±18 and 0.08 because it felt aggressive)." },
+      { "name": "carne-swing", "value": "impulse = clamp(±0.25, pointer dx × 0.012); spring 0.012; damping 0.95; swing clamp ±5deg; idle sway 0.8deg × sin(t / 2800ms)", "purpose": "Soft, heavily damped swing of the hanging assembly. Calm by intent." },
+      { "name": "carne-fit", "value": "scale = clamp(.5, (columnHeight - headline - 76) / 576, 1)", "purpose": "Hanging assembly and floor shrink so the card never overlaps the headline." },
+      { "name": "bubble-drift", "value": "26s / 32s / 38s ease-in-out infinite alternate; translate 50-80px, scale .9-1.12", "purpose": "Flat isotype circles in the deep column." },
+      { "name": "status-pulse", "value": "2.4s ease-out infinite; ring scale .6 to 1.6, opacity .6 to 0", "purpose": "Connected status dot." },
+      { "name": "row-enter", "value": ".45s ease-settle both, from opacity 0 / translateY 8px; delay index × 28ms for the first 14 rows", "purpose": "List stagger." },
+      { "name": "row-chevron", "value": "opacity + translateX(-4px to 0) .2s ease, colour to coral", "purpose": "Hovered row affordance." },
+      { "name": "dialog-open", "value": ".32s ease-settle, from opacity 0 / translateY 14px / scale .97; backdrop fade .3s ease", "purpose": "All dialogs." },
+      { "name": "theme-crossfade", "value": "background-color .4s ease, color .4s ease", "purpose": "Día/Noche change on body." },
+      { "name": "control", "value": ".2s ease (lift .15s)", "purpose": "Button, input, selector, option, chip state changes; rows .15s; theme switch .25s." },
+      { "name": "reduced-motion", "value": "transition/animation-duration .01ms, iteration-count 1", "purpose": "prefers-reduced-motion: reduce." },
+      { "name": "molecule-orbit", "value": "rotate 360deg, 14s linear infinite about the ring centre (48,48); 3s while the lockup is hovered", "purpose": "Quantia molecule turning inside the Q in the header." },
+      { "name": "carne-sweep", "value": "skewX(-12deg) band, white .55 / cyan .35; 7s ease-in-out infinite, 1.2s delay; crosses in the first 22% of the cycle", "purpose": "Holographic sweep across the carné face." },
+      { "name": "pointer-parallax", "value": "--px / --py (-0.5 to 0.5) on the column; bubbles translate by --prof (-46px, 36px, -24px), background isotype by 18px; translate .8s / 1s ease-settle; reset on pointerleave", "purpose": "Depth in the deep column; off under reduced motion and on phones." },
+      { "name": "headline-underline", "value": "4px coral background-size 0 to 100%, .9s ease-settle, .6s delay, forwards", "purpose": "Underline drawing under 'asistente'." },
+      { "name": "primary-shine", "value": "40% skewX(-15deg) white .45 band, left -60% to 130% in .6s ease on hover", "purpose": "Shine across the coral primary button." },
+      { "name": "count-up", "value": "700ms ease-out quart, requestAnimationFrame; instant under reduced motion", "purpose": "Toolbar and carné counts." },
+      { "name": "selector-open", "value": "despliega .22s ease-settle, from opacity 0 / translateY(-6px) scale(.97), origin top right; chevron rotate 180deg .25s ease-settle; button hover lift translateY(-1px) .15s", "purpose": "Category selector list unfolding." }
+    ],
+    "breakpoints": [
+      { "name": "mobile", "value": "max-width: 759px", "purpose": "Single column; flat carné strip; Quantia lockup only in header; category selector full width with a one-column list; full-screen editor." },
+      { "name": "medium", "value": "max-width: 1099px", "purpose": "Carné column 320px; display 30px; area title on its own line." },
+      { "name": "desktop", "value": "min-width: 1100px", "purpose": "400px carné column + fluid work area." }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Coral primary action with a shine sweep on hover; one per region (Nueva pregunta, Guardar, Importar).",
+      "html": "<button class=\"ds-btn ds-btn-primary\"><svg class=\"ds-ico\" viewBox=\"0 0 24 24\"><path d=\"M12 5v14M5 12h14\"/></svg>Nueva pregunta</button>",
+      "css": ".ds-btn { font-family: 'Familjen Grotesk', system-ui, sans-serif; font-weight: 600; font-size: 14px; height: 46px; padding: 0 16px; border-radius: 12px; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; white-space: nowrap; border: 1px solid var(--line-strong, #9FB4C3); background: var(--panel, #FFFFFF); color: var(--ink-2, #2B4355); transition: background-color .2s ease, border-color .2s ease, transform .15s ease, box-shadow .2s ease; } .ds-ico { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; } .ds-btn-primary { background: var(--coral, #F0907E); border-color: var(--coral, #F0907E); color: var(--on-coral, #3A170F); position: relative; overflow: hidden; } .ds-btn-primary::after { content: ''; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.45), transparent); transform: skewX(-15deg); } .ds-btn-primary:hover::after { left: 130%; transition: left .6s ease; } .ds-btn-primary:hover { background: var(--coral-hover, #EC7A64); border-color: var(--coral-hover, #EC7A64); transform: translateY(-1px); box-shadow: var(--shadow-1, 0 1px 2px rgba(15,30,40,.08), 0 10px 26px rgba(15,30,40,.09)); } .ds-btn:active { transform: translateY(0); box-shadow: none; } .ds-btn:focus-visible { outline: 2px solid var(--coral, #F0907E); outline-offset: 2px; }"
+    },
+    {
+      "name": "Default Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Secondary actions (Importar, Exportar, Cancelar); lifts 1px on hover.",
+      "html": "<button class=\"ds-btn\"><svg class=\"ds-ico\" viewBox=\"0 0 24 24\"><path d=\"M12 15V4m0 0-4 4m4-4 4 4\"/><path d=\"M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3\"/></svg>Importar</button>",
+      "css": ".ds-btn { font-family: 'Familjen Grotesk', system-ui, sans-serif; font-weight: 600; font-size: 14px; height: 46px; padding: 0 16px; border-radius: 12px; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; border: 1px solid var(--line-strong, #9FB4C3); background: var(--panel, #FFFFFF); color: var(--ink-2, #2B4355); transition: background-color .2s ease, border-color .2s ease, transform .15s ease, box-shadow .2s ease; } .ds-ico { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; } .ds-btn:hover { border-color: var(--brand, #40637D); color: var(--ink, #0F1E28); transform: translateY(-1px); box-shadow: var(--shadow-1, 0 1px 2px rgba(15,30,40,.08), 0 10px 26px rgba(15,30,40,.09)); } .ds-btn:active { transform: translateY(0); box-shadow: none; } .ds-btn:focus-visible { outline: 2px solid var(--coral, #F0907E); outline-offset: 2px; }"
+    },
+    {
+      "name": "Danger Outline Button",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Isolated Borrar at the far left of the editor footer.",
+      "html": "<button class=\"ds-btn-danger\"><svg class=\"ds-ico\" viewBox=\"0 0 24 24\"><path d=\"M4 7h16M10 11v6m4-6v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2\"/></svg>Borrar</button>",
+      "css": ".ds-btn-danger { font-family: 'Familjen Grotesk', system-ui, sans-serif; font-weight: 600; font-size: 13px; height: 38px; padding: 0 12px; border-radius: 12px; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; background: transparent; color: var(--danger, #B3261E); border: 1px solid color-mix(in srgb, var(--danger, #B3261E) 50%, transparent); transition: background-color .2s ease, border-color .2s ease; } .ds-ico { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; } .ds-btn-danger:hover { background: var(--danger-soft, #FBE4E1); border-color: var(--danger, #B3261E); } .ds-btn-danger:focus-visible { outline: 2px solid var(--coral, #F0907E); outline-offset: 2px; }"
+    },
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Search with leading icon, up to 640px wide under the toolbar row; same field style as the editor inputs.",
+      "html": "<label class=\"ds-search\"><svg class=\"ds-ico\" viewBox=\"0 0 24 24\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m20 20-3.6-3.6\"/></svg><input class=\"ds-input\" type=\"search\" placeholder=\"Buscar pregunta…\"></label>",
+      "css": ".ds-search { position: relative; display: block; max-width: 640px; } .ds-search .ds-ico { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; fill: none; stroke: var(--ink-3, #46607A); stroke-width: 1.8; stroke-linecap: round; } .ds-input { font: 400 15px/1.5 'Familjen Grotesk', system-ui, sans-serif; width: 100%; height: 46px; padding: 11px 14px 11px 42px; color: var(--ink, #0F1E28); background: var(--panel, #FFFFFF); border: 1px solid var(--line-strong, #9FB4C3); border-radius: 12px; caret-color: var(--brand, #40637D); transition: border-color .2s ease, box-shadow .2s ease; } .ds-input::placeholder { color: var(--ink-3, #46607A); } .ds-input:focus, .ds-input:focus-visible { outline: none; border-color: var(--brand, #40637D); box-shadow: 0 0 0 3px var(--brand-soft, #D3E1EB); }"
+    },
+    {
+      "name": "Category Selector",
+      "kind": "nav",
+      "refersTo": "category-select",
+      "description": "One elongated deep-blue dropdown beside the search: 'Categoría' label, chosen value, coral count pill and a rotating chevron. Opens a two-column listbox popover in a fixed order (Todas, count desc, name); the selected option is deep with a coral count, hover and keyboard focus are brand-soft.",
+      "html": "<div class=\"ds-sel\"><button class=\"ds-sel-btn\" type=\"button\" aria-haspopup=\"listbox\" aria-expanded=\"true\" aria-controls=\"ds-sel-lista\"><span class=\"ds-sel-etq\">Categoría</span><span class=\"ds-sel-valor\">Nómina</span><span class=\"ds-sel-n\">8</span><svg class=\"ds-sel-chev\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"/></svg></button><ul class=\"ds-sel-lista\" id=\"ds-sel-lista\" role=\"listbox\" aria-label=\"Categorías\" tabindex=\"-1\" aria-activedescendant=\"ds-o2\"><li class=\"ds-opc\" role=\"option\" id=\"ds-o0\" aria-selected=\"false\">Todas<span class=\"ds-n\">51</span></li><li class=\"ds-opc\" role=\"option\" id=\"ds-o1\" aria-selected=\"true\">Nómina<span class=\"ds-n\">8</span></li><li class=\"ds-opc ds-foco\" role=\"option\" id=\"ds-o2\" aria-selected=\"false\">Vacaciones<span class=\"ds-n\">6</span></li><li class=\"ds-opc\" role=\"option\" id=\"ds-o3\" aria-selected=\"false\">Beneficios<span class=\"ds-n\">4</span></li><li class=\"ds-opc\" role=\"option\" id=\"ds-o4\" aria-selected=\"false\">Bienestar<span class=\"ds-n\">3</span></li><li class=\"ds-opc\" role=\"option\" id=\"ds-o5\" aria-selected=\"false\">Certificados<span class=\"ds-n\">3</span></li></ul></div>",
+      "css": ".ds-sel { position: relative; width: 380px; padding-bottom: 300px; font-family: 'Familjen Grotesk', system-ui, sans-serif; } .ds-sel-btn { width: 100%; height: 46px; display: flex; align-items: center; gap: 10px; padding: 0 14px 0 16px; cursor: pointer; font: inherit; text-align: left; border-radius: 12px; border: 1px solid var(--deep, #1F3445); background: var(--deep, #1F3445); color: var(--on-deep, #F2F7FA); transition: box-shadow .2s ease, transform .15s ease, background-color .2s ease; } .ds-sel-btn:hover { box-shadow: 0 8px 22px rgba(15,30,40,.22); transform: translateY(-1px); } .ds-sel-btn:focus-visible { outline: 2px solid var(--coral, #F0907E); outline-offset: 2px; } :root[data-theme=\"dark\"] .ds-sel-btn { background: var(--deep-2, #1E4A68); border-color: var(--line-strong, #2C5068); } .ds-sel-etq { font-size: 12px; font-weight: 600; color: var(--on-deep-2, #C3D5E2); } .ds-sel-valor { font-size: 15px; font-weight: 700; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ds-sel-n { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; background: var(--coral, #F0907E); color: var(--on-coral, #3A170F); border-radius: 999px; padding: 2px 9px; } .ds-sel-chev { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s cubic-bezier(.2,.9,.2,1); } .ds-sel-btn[aria-expanded=\"true\"] .ds-sel-chev { transform: rotate(180deg); } .ds-sel-lista { position: absolute; z-index: 20; top: 54px; right: 0; width: max(100%, 420px); max-height: min(420px, 60vh); overflow-y: auto; margin: 0; padding: 6px; list-style: none; border-radius: 16px; background: var(--panel, #FFFFFF); border: 1px solid var(--line, #C6D4DE); box-shadow: 0 24px 60px rgba(4,14,22,.28); transform-origin: top right; display: grid; grid-template-columns: 1fr 1fr; gap: 2px; animation: ds-despliega .22s cubic-bezier(.2,.9,.2,1); } .ds-sel-lista[hidden] { display: none; } .ds-sel-lista:focus-visible { outline: none; } @keyframes ds-despliega { from { opacity: 0; transform: translateY(-6px) scale(.97); } } .ds-opc { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-radius: 10px; cursor: pointer; font-size: 14px; font-weight: 600; color: var(--ink-2, #2B4355); } .ds-n { margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--ink-3, #46607A); } .ds-opc:hover, .ds-opc.ds-foco { background: var(--brand-soft, #D3E1EB); color: var(--ink, #0F1E28); } .ds-opc[aria-selected=\"true\"] { background: var(--deep, #1F3445); color: var(--on-deep, #F2F7FA); } .ds-opc[aria-selected=\"true\"] .ds-n { color: var(--coral, #F0907E); } :root[data-theme=\"dark\"] .ds-opc[aria-selected=\"true\"] { background: var(--brand, #84B6D6); color: #07121A; } :root[data-theme=\"dark\"] .ds-opc[aria-selected=\"true\"] .ds-n { color: #07121A; } @media (max-width: 759px) { .ds-sel { width: 100%; } .ds-sel-lista { width: 100%; grid-template-columns: 1fr; } } @media (prefers-reduced-motion: reduce) { .ds-sel-btn, .ds-sel-chev { transition: none; } .ds-sel-lista { animation: none; } }"
+    },
+    {
+      "name": "Question Row",
+      "kind": "card",
+      "refersTo": "question-row",
+      "description": "Dense list row in the sheet: mono code chip, question, preview, tag, coral chevron on hover; rows enter in a stagger.",
+      "html": "<div class=\"ds-sheet\"><button class=\"ds-row\" style=\"animation-delay:0ms\"><span class=\"ds-code\">GH-001</span><span><strong>¿Cómo solicito mis vacaciones?</strong><small>Llena el formato \"Solicitud de vacaciones\"…</small></span><span class=\"ds-tag\">Vacaciones</span><svg class=\"ds-chev\" viewBox=\"0 0 24 24\"><path d=\"m9 6 6 6-6 6\"/></svg></button><button class=\"ds-row\" style=\"animation-delay:28ms\"><span class=\"ds-code\">GH-002</span><span><strong>¿Cuántos días de vacaciones tengo al año?</strong><small>Tienes derecho a 15 días hábiles…</small></span><span class=\"ds-tag\">Vacaciones</span><svg class=\"ds-chev\" viewBox=\"0 0 24 24\"><path d=\"m9 6 6 6-6 6\"/></svg></button></div>",
+      "css": ".ds-sheet { background: var(--panel, #FFFFFF); border: 1px solid var(--line, #C6D4DE); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow-1, 0 1px 2px rgba(15,30,40,.08), 0 10px 26px rgba(15,30,40,.09)); max-width: 680px; } .ds-row { display: grid; grid-template-columns: 74px minmax(0,1fr) auto 22px; gap: 0 18px; align-items: center; width: 100%; text-align: left; font-family: 'Familjen Grotesk', system-ui, sans-serif; color: var(--ink, #0F1E28); background: transparent; border: 0; border-bottom: 1px solid var(--line, #C6D4DE); padding: 12px 20px; cursor: pointer; transition: background-color .15s ease; animation: ds-enter .45s cubic-bezier(.2,.9,.2,1) both; } @keyframes ds-enter { from { opacity: 0; transform: translateY(8px); } } .ds-row:last-child { border-bottom: 0; } .ds-row:hover { background: var(--panel-2, #EEF3F7); } .ds-row:focus-visible { outline: 2px solid var(--coral, #F0907E); outline-offset: -2px; } .ds-row strong { display: block; font-size: 15.5px; font-weight: 600; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ds-row small { display: block; font-size: 13.5px; color: var(--ink-3, #46607A); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ds-code { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; text-align: center; color: var(--brand-ink, #2B4A60); background: var(--brand-soft, #D3E1EB); border-radius: 8px; padding: 4px 6px; transition: background-color .2s ease, color .2s ease; } .ds-row:hover .ds-code { background: var(--deep, #1F3445); color: var(--on-deep, #F2F7FA); } .ds-tag { font-size: 12px; font-weight: 600; color: var(--brand-ink, #2B4A60); background: var(--panel-2, #EEF3F7); border: 1px solid var(--line, #C6D4DE); border-radius: 999px; padding: 4px 11px; white-space: nowrap; } .ds-chev { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; color: var(--ink-3, #46607A); opacity: 0; transform: translateX(-4px); transition: opacity .2s ease, transform .2s ease; } .ds-row:hover .ds-chev { opacity: 1; transform: none; color: var(--coral, #F0907E); } @media (prefers-reduced-motion: reduce) { .ds-row { animation: none; } }"
+    },
+    {
+      "name": "Notice",
+      "kind": "card",
+      "refersTo": "notice",
+      "description": "White panel notice with a coral round info icon; error variant is danger-soft without icon.",
+      "html": "<div class=\"ds-aviso\"><span class=\"ds-aviso-ico\"><svg viewBox=\"0 0 24 24\"><path d=\"M12 11v6M12 7.2v.1\"/></svg></span><p>Quedan 3 respuestas del formato antiguo. Bórralas cuando esa información ya esté aquí como preguntas.</p><button class=\"ds-aviso-btn\">Ver</button></div>",
+      "css": ".ds-aviso { max-width: 640px; display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; padding: 8px 8px 8px 12px; border-radius: 16px; background: var(--panel, #FFFFFF); border: 1px solid var(--line, #C6D4DE); box-shadow: var(--shadow-1, 0 1px 2px rgba(15,30,40,.08), 0 10px 26px rgba(15,30,40,.09)); color: var(--ink-2, #2B4355); font: 400 13.5px/1.5 'Familjen Grotesk', system-ui, sans-serif; } .ds-aviso p { margin: 0; flex: 1 1 260px; } .ds-aviso-ico { width: 26px; height: 26px; border-radius: 50%; background: var(--coral, #F0907E); color: var(--on-coral, #3A170F); display: grid; place-items: center; flex: none; } .ds-aviso-ico svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; } .ds-aviso-btn { font: 600 13px 'Familjen Grotesk', system-ui, sans-serif; height: 32px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--line-strong, #9FB4C3); background: var(--panel, #FFFFFF); color: var(--ink-2, #2B4355); cursor: pointer; transition: border-color .2s ease, transform .15s ease; } .ds-aviso-btn:hover { border-color: var(--brand, #40637D); color: var(--ink, #0F1E28); transform: translateY(-1px); } .ds-aviso-btn:focus-visible { outline: 2px solid var(--coral, #F0907E); outline-offset: 2px; }"
+    },
+    {
+      "name": "Editor Dialog Header",
+      "kind": "custom",
+      "refersTo": "editor-header",
+      "description": "Deep-blue header of the modal editor with a coral code chip and a close button.",
+      "html": "<div class=\"ds-dlg\"><div class=\"ds-dlg-cab\"><h2>Editar pregunta</h2><span class=\"ds-code-coral\">GH-014</span><button class=\"ds-close\" aria-label=\"Cerrar\"><svg viewBox=\"0 0 24 24\"><path d=\"M6 6l12 12M18 6 6 18\"/></svg></button></div><div class=\"ds-dlg-pie\"><button class=\"ds-del\">Borrar</button><span class=\"ds-sp\"></span><button class=\"ds-b\">Cancelar</button><button class=\"ds-b ds-b-p\">Guardar</button></div></div>",
+      "css": ".ds-dlg { width: 560px; border-radius: 20px; overflow: hidden; background: var(--panel, #FFFFFF); box-shadow: 0 40px 100px rgba(0,0,0,.35); font-family: 'Familjen Grotesk', system-ui, sans-serif; animation: ds-abre .32s cubic-bezier(.2,.9,.2,1); } @keyframes ds-abre { from { opacity: 0; transform: translateY(14px) scale(.97); } } .ds-dlg-cab { background: var(--deep, #1F3445); color: var(--on-deep, #F2F7FA); padding: 20px 24px 16px; display: flex; align-items: center; gap: 12px; } .ds-dlg-cab h2 { margin: 0; font-size: 20px; font-weight: 700; } .ds-code-coral { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; background: var(--coral, #F0907E); color: var(--on-coral, #3A170F); border-radius: 8px; padding: 4px 6px; } .ds-close { margin-left: auto; border: 0; background: transparent; color: var(--on-deep, #F2F7FA); width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; cursor: pointer; } .ds-close:hover { background: rgba(255,255,255,.12); } .ds-close:focus-visible { outline: 2px solid var(--coral, #F0907E); outline-offset: 2px; } .ds-close svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; } .ds-dlg-pie { display: flex; gap: 10px; align-items: center; padding: 16px 24px 22px; border-top: 1px solid var(--line, #C6D4DE); } .ds-sp { flex: 1; } .ds-b, .ds-del { font: 600 14px 'Familjen Grotesk', system-ui, sans-serif; height: 46px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--line-strong, #9FB4C3); background: var(--panel, #FFFFFF); color: var(--ink-2, #2B4355); cursor: pointer; } .ds-b-p { background: var(--coral, #F0907E); border-color: var(--coral, #F0907E); color: var(--on-coral, #3A170F); } .ds-b-p:hover { background: var(--coral-hover, #EC7A64); } .ds-del { height: 38px; padding: 0 12px; font-size: 13px; background: transparent; color: var(--danger, #B3261E); border-color: color-mix(in srgb, var(--danger, #B3261E) 50%, transparent); } .ds-del:hover { background: var(--danger-soft, #FBE4E1); }"
+    },
+    {
+      "name": "Quantia Lockup",
+      "kind": "custom",
+      "refersTo": "quantia-lockup",
+      "description": "Deep header lockup: white Prebel wordmark, divider, then the Quantia symbol (Q ring, rotating molecule, coral tail) and Nunito 900 wordmark in on-deep.",
+      "html": "<div class=\"ds-cab\"><span class=\"ds-quantia\" role=\"img\" aria-label=\"Quantia\"><svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><circle cx=\"48\" cy=\"48\" r=\"36\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"15\"/><g class=\"ds-mol\"><path d=\"M38.5 57.5 58 40.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"36.5\" cy=\"59.5\" r=\"9\" fill=\"currentColor\"/><circle cx=\"60\" cy=\"38.5\" r=\"8\" fill=\"currentColor\"/></g><path d=\"M61 79.5 75 72.5 88 93.5c2 3.6-1.5 7.4-5.3 5.6L61 85.5Z\" fill=\"#F0907E\"/></svg><b aria-hidden=\"true\">Quantia</b></span></div>",
+      "css": ".ds-cab { display: inline-flex; align-items: center; height: 66px; padding: 0 24px; background: var(--deep, #1F3445); box-shadow: 0 1px 0 rgba(255,255,255,.06), 0 6px 18px rgba(4,14,22,.18); } .ds-quantia { display: inline-flex; align-items: center; gap: 7px; color: var(--on-deep, #F2F7FA); } .ds-quantia svg { width: 30px; height: 30px; display: block; } .ds-mol { transform-box: view-box; transform-origin: 48px 48px; animation: ds-orbita 14s linear infinite; } .ds-quantia:hover .ds-mol { animation-duration: 3s; } @keyframes ds-orbita { to { transform: rotate(360deg); } } .ds-quantia b { font-family: Nunito, 'Familjen Grotesk', sans-serif; font-weight: 900; font-size: 24px; letter-spacing: -.01em; line-height: 1; } @media (prefers-reduced-motion: reduce) { .ds-mol { animation: none; } }"
+    },
+    {
+      "name": "Carné Column (static)",
+      "kind": "custom",
+      "refersTo": "carne-face",
+      "description": "Signature: the 30% deep column with drifting isotype circles and the bot's Prebel ID card on a coral lanyard, with the holographic sweep and the coral underline under 'asistente'. Static snapshot; the live card tilts, flips, scales to the column, and the circles follow the pointer in parallax.",
+      "html": "<div class=\"ds-escena\"><span class=\"ds-bub ds-b1\"></span><span class=\"ds-bub ds-b2\"></span><div class=\"ds-cinta\"></div><div class=\"ds-carne\"><div class=\"ds-banda\"><span class=\"ds-wordmark\">Prebel</span></div><div class=\"ds-foto\"></div><div class=\"ds-datos\"><p class=\"ds-nombre\">Asistente GH</p><p class=\"ds-rol\">Asistente virtual de Gestión Humana</p><dl class=\"ds-cifras\"><div><dt>Preguntas</dt><dd>51</dd></div><div><dt>Categorías</dt><dd>17</dd></div></dl></div><div class=\"ds-destello\"></div></div><h2 class=\"ds-lema\">Lo que el <span>asistente</span> sabe responder.</h2></div>",
+      "css": ".ds-escena { position: relative; overflow: hidden; width: 400px; height: 640px; padding: 28px 34px 30px; display: flex; flex-direction: column; justify-content: flex-end; color: var(--on-deep, #F2F7FA); background: linear-gradient(165deg, var(--deep-2, #34546B) 0%, var(--deep, #1F3445) 62%); font-family: 'Familjen Grotesk', system-ui, sans-serif; } .ds-bub { position: absolute; border-radius: 50%; } .ds-b1 { width: 300px; height: 300px; left: -130px; top: -110px; background: #73C1D7; opacity: .12; animation: ds-d1 26s ease-in-out infinite alternate; } .ds-b2 { width: 190px; height: 190px; right: -70px; top: 40%; background: #F0907E; opacity: .14; animation: ds-d2 32s ease-in-out infinite alternate; } @keyframes ds-d1 { to { transform: translate(60px, 80px) scale(1.12); } } @keyframes ds-d2 { to { transform: translate(-70px, -60px) scale(.9); } } .ds-cinta { position: absolute; left: 188px; top: -6px; width: 24px; height: 80px; background: #F0907E; border-left: 2px solid #D97461; border-right: 2px solid #D97461; } .ds-carne { position: absolute; left: 70px; top: 74px; width: 260px; height: 396px; border-radius: 22px; overflow: hidden; background: #FFFFFF; color: #10202A; transform: perspective(1000px) rotateX(5deg) rotateY(-16deg) scale(.8); transform-origin: 50% 0; box-shadow: -24px 40px 60px rgba(4,14,22,.45), -6px 10px 18px rgba(4,14,22,.3); } .ds-banda { height: 112px; background: #40637D; position: relative; } .ds-wordmark { position: absolute; right: 20px; top: 30px; color: #FFFFFF; font-size: 20px; } .ds-foto { position: absolute; left: 20px; top: 76px; width: 78px; height: 78px; border-radius: 18px; background: #EAF0F4; border: 4px solid #FFFFFF; } .ds-datos { padding: 52px 20px 0; } .ds-nombre { margin: 0; font-size: 25px; line-height: 1.1; font-weight: 700; letter-spacing: -.01em; } .ds-rol { margin: 4px 0 0; font-size: 13px; color: #46607A; } .ds-cifras { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; margin: 18px 0 0; } .ds-cifras dt { font-size: 12px; color: #46607A; } .ds-cifras dd { margin: 0; font-size: 28px; font-weight: 700; color: #40637D; line-height: 1.15; font-variant-numeric: tabular-nums; } .ds-lema { position: relative; margin: 0; font-size: 38px; line-height: 1.02; letter-spacing: -.025em; font-weight: 700; text-wrap: balance; } .ds-lema span { color: var(--coral, #F0907E); background: linear-gradient(var(--coral, #F0907E), var(--coral, #F0907E)) 0 100% / 0 4px no-repeat; padding-bottom: 2px; animation: ds-subraya .9s cubic-bezier(.2,.9,.2,1) .6s forwards; } @keyframes ds-subraya { to { background-size: 100% 4px; } } .ds-destello { position: absolute; inset: 0; pointer-events: none; overflow: hidden; border-radius: 22px; } .ds-destello::before { content: ''; position: absolute; top: -10%; bottom: -10%; width: 45%; left: -60%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.55) 45%, rgba(115,193,215,.35) 55%, transparent); transform: skewX(-12deg); animation: ds-destello 7s ease-in-out 1.2s infinite; } @keyframes ds-destello { 0% { left: -60%; } 22%, 100% { left: 130%; } } @media (prefers-reduced-motion: reduce) { .ds-bub, .ds-destello::before { animation: none; } .ds-lema span { animation: none; background-size: 100% 4px; } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "El carné del colaborador",
+    "overview": "Quantia is the name of the Prebel HR assistant's knowledge base, and the bot is treated as a Prebel employee. It wears its own ID card on a coral lanyard, hanging in a deep Prebel-blue column on the left. The rest of the screen is the welcome manual it answers from. The carné is the only object with physical presence: a 3D card that leans gently toward the pointer, catches a moving sheen, casts a floor shadow, and slowly flips to a coral back face to report what it just learned. Its motion is meant to be calm; an earlier, livelier version felt aggressive. Everything else is a calm, dense operations surface: a toolbar, one filter row (search plus a single category selector) and one sheet of question rows. Editing happens in a modal, not in a side panel.\n\nThe colour is apportioned 60·30·10 in both themes. About 60% is the tinted ground (blue mist in Día, blue night in Noche) that carries the work area. About 30% is deep Prebel blue: the header and the carné column gradient, which together form an \"L\" around the work area, plus the closed category selector, table headers, toasts and the editor's header. About 10% is Prebel coral: the primary action, the accent word in the headline and its underline, the lanyard, the carné's \"aprendí\" back, the notice icon, the focus ring and text selection. Both themes are first-class, share the same custom-property names on `html[data-theme]`, and are switched from a visible Día/Noche control.\n\nThe surface is quietly alive rather than static. Flat circles from the Prebel isotype drift slowly behind the carné and shift with the pointer, a holographic sweep crosses the card every few seconds, a coral underline draws under \"asistente\", the Quantia molecule turns inside its Q, the connection dot pulses, the toolbar counts tick up, the category list unfolds with a short fade and scale, list rows arrive in a short stagger, dialogs scale-fade in, the primary button catches a shine on hover, and a coral chevron slides in on the hovered row. All of it switches off under reduced motion.",
+    "keyCharacteristics": [
+      "60·30·10: tinted ground, deep Prebel blue, coral. The proportion holds in Día and Noche.",
+      "One lifted object (the carné). Other surfaces are flat sheets defined by tone and hairlines.",
+      "A deep-blue header that forms an \"L\" with the carné column, carrying two brands: the white Prebel wordmark, a divider, then the Quantia lockup.",
+      "Category filtering is one elongated deep-blue selector beside the search. It unfolds a two-column list in a fixed order.",
+      "Monospace is used only for machine identity (GH-### codes, counts, the GH-BOT serial, key caps).",
+      "Editing is a modal with a deep-blue header, and goes full screen on phones."
+    ],
+    "rules": [
+      { "name": "The 60·30·10 Rule", "body": "Ground about 60%, deep Prebel blue about 30%, coral about 10%, in both themes. A new surface goes on the ground or on a panel. A new emphasis band uses `deep`. Coral is never a fill for an area.", "section": "colors" },
+      { "name": "The Coral Is Action Rule", "body": "Coral marks where the user acts or is focused (primary button, focus ring, selection, drop target, row chevron) and the brand moments the system owns (headline accent and its underline, the category selector's count pill and the selected option's count in Día, the notice icon, lanyard, \"aprendí\" back, editor code chip). It is never used for tags, charts, selection backgrounds of list items or decoration outside the carné column.", "section": "colors" },
+      { "name": "The Both-Themes Rule", "body": "Every UI colour is a custom property defined for Día and Noche on `html[data-theme]`. Only the printed carné, lanyard, clip, bubbles and the header marks on deep (`header-mark`, `status-live` and the translucent whites) carry fixed literals.", "section": "colors" },
+      { "name": "The Mono Is Machine Rule", "body": "JetBrains Mono appears only on identifiers and counts the system assigns. Prose, labels and headings are never mono.", "section": "typography" },
+      { "name": "The One Wordmark Rule", "body": "Nunito exists only to set \"Quantia\" in the header lockup. It is never used for headings, buttons or any other text.", "section": "typography" },
+      { "name": "The Sentence Case Rule", "body": "Interface labels stay in sentence case at normal tracking. The only spaced capitals are \"PREBEL · QUANTIA\" woven into the lanyard, because that is printed on the object.", "section": "typography" },
+      { "name": "The One Object Rule", "body": "Only the carné gets perspective, thickness, a sheen and a cast shadow. Buttons and the category selector may lift 1px on hover, but nothing else tilts or floats in 3D.", "section": "elevation" },
+      { "name": "The Carné Is Printed Rule", "body": "The card face keeps its own fixed inks in both themes. In Noche it is dimmed to `brightness(.95)`, never recoloured.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep the 60·30·10 split: work on the tinted ground, emphasis bands in `deep`, coral only for action, focus and the brand moments listed in Colors.",
+      "Do define every new UI colour for both Día and Noche on `html[data-theme]`, and pair coral with `on-coral` text.",
+      "Do show the bot's stats on the carné as printed figures, not in a row of stat cards.",
+      "Do edit in the modal editor with its deep header, and keep Borrar isolated at the far left, filled red only inside the confirmation dialog.",
+      "Do use Nunito 900 for the \"Quantia\" wordmark and nowhere else. Set GH-### codes and counts in JetBrains Mono and everything else in Familjen Grotesk.",
+      "Do use 1.8-stroke, round-cap 18px line icons drawn as inline SVG.",
+      "Do use `cubic-bezier(.2,.9,.2,1)` for things that arrive (rows, dialogs, toasts, the category list, the aprendí pill), the slower `cubic-bezier(.45,0,.2,1)` for the carné flip, and honour `prefers-reduced-motion` by cutting every transition and animation to near-instant.",
+      "Do let the hanging carné scale with the column height so it never overlaps the headline.",
+      "Do filter categories with the single selector beside the search, and keep its options in a fixed order (Todas, then count descending, then name).",
+      "Do keep the carné's motion calm: small tilt, slow follow, soft heavily damped swing. Raise none of the motion values without the user asking."
+    ],
+    "donts": [
+      "Don't bring back a side editor panel. Editing is a dialog, full screen on phones.",
+      "Don't reorder the categories when one is selected, or leave some of them out of the list. Moving the selected category made the page unusable.",
+      "Don't give panels, rows or dialogs perspective, tilt or a cast 3D shadow. Depth belongs to the carné.",
+      "Don't recolour the carné per theme. Dim it.",
+      "Don't use coral as an area fill outside the carné's back face and the lanyard, or for tags and charts.",
+      "Don't use mono for labels or prose, or tracked uppercase for interface labels.",
+      "Don't use IEB branding or any logo other than Prebel's wordmark and isotype and the Quantia lockup."
+    ]
+  }
+}

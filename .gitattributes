@@ -1,0 +1,12 @@
+* text=auto
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.mp4 binary
+*.mp3 binary
+*.wav binary
+*.xlsx binary
+*.woff2 binary
+*.svg text

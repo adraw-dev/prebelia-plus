@@ -1,0 +1,13 @@
+{
+  "name": "prebelia",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "preparar": "node preparar.mjs",
+    "dev": "node preparar.mjs && wrangler pages dev --port 8790 --ip 127.0.0.1",
+    "deploy": "node preparar.mjs && wrangler pages deploy --project-name prebelia --branch main"
+  },
+  "devDependencies": {
+    "wrangler": "^4.20.0"
+  }
+}

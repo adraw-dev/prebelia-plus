@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Emulsión</title>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0E1C26;--deep:#132836;--b7:#40637D;--cyan:#73C1D7;--coral:#F0907E;--sage:#5FA390;--txt:#E6EEF2;--mut:#A9BDC9}
+*{box-sizing:border-box;margin:0}
+body{width:1440px;height:900px;overflow:hidden;background:radial-gradient(90% 70% at 35% 45%,#1B3A4C 0%,var(--ink) 70%);font-family:"Familjen Grotesk",sans-serif;color:var(--txt)}
+header{position:absolute;top:0;left:0;right:0;height:72px;display:flex;align-items:center;gap:16px;padding:0 48px}
+header .t{font-weight:600;font-size:15px;color:var(--mut)}
+header .st{margin-left:auto;font-size:13px;color:var(--mut);display:flex;gap:8px;align-items:center}
+header .st i{width:8px;height:8px;border-radius:50%;background:var(--sage);box-shadow:0 0 0 4px rgba(95,163,144,.2)}
+.field{position:absolute;left:0;top:72px;width:900px;height:828px}
+.d{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.85),rgba(115,193,215,.35) 30%,rgba(64,99,125,.25) 60%,rgba(64,99,125,.05) 100%);box-shadow:inset -6px -10px 18px rgba(14,28,38,.5),0 8px 30px rgba(0,0,0,.25)}
+.d.hot{background:radial-gradient(circle at 32% 28%,#fff,rgba(240,144,126,.9) 30%,rgba(240,144,126,.35) 70%,rgba(240,144,126,.05));box-shadow:0 0 40px rgba(240,144,126,.55)}
+.d.s{background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.7),rgba(95,163,144,.45) 35%,rgba(95,163,144,.08))}
+.lbl{position:absolute;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.06em;color:var(--mut);text-transform:uppercase}
+.hero{position:absolute;left:64px;top:132px;width:620px}
+.hero h1{font-size:64px;line-height:.98;font-weight:700;letter-spacing:-.03em}
+.hero h1 em{font-style:normal;color:var(--cyan)}
+.hero p{margin-top:16px;font-size:17px;color:var(--mut);max-width:460px;line-height:1.45}
+.q{position:absolute;left:64px;bottom:72px;width:620px;height:64px;border-radius:18px;background:rgba(255,255,255,.08);border:1px solid rgba(115,193,215,.45);backdrop-filter:blur(6px);display:flex;align-items:center;padding:0 22px;font-size:19px}
+.q .k{margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--mut)}
+.panel{position:absolute;right:40px;top:96px;width:480px;bottom:40px;border-radius:24px;background:rgba(10,22,30,.72);border:1px solid rgba(115,193,215,.18);padding:24px;display:flex;flex-direction:column;gap:12px}
+.ph{display:flex;align-items:center;gap:10px}
+.ph b{font-size:15px}.ph span{font-size:13px;color:var(--mut)}
+.btn{margin-left:auto;height:40px;padding:0 16px;border-radius:12px;background:var(--coral);color:#3a1a12;font-weight:600;font-size:14px;display:flex;align-items:center}
+.r{border-radius:16px;padding:14px 16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06)}
+.r.on{border-color:rgba(240,144,126,.6);background:rgba(240,144,126,.08)}
+.r .m{display:flex;justify-content:space-between;font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--mut)}
+.r .m b{color:var(--coral);font-weight:500}
+.r h3{font-size:16px;font-weight:600;margin-top:6px}
+.r p{font-size:13px;color:var(--mut);margin-top:4px;line-height:1.45}
+.tools{display:flex;gap:8px;margin-top:auto}
+.tools span{flex:1;height:40px;border-radius:12px;border:1px solid rgba(255,255,255,.12);display:grid;place-items:center;font-size:13px;color:var(--txt)}
+</style></head><body>
+<header>
+ <svg height="24" viewBox="0 0 294.19 62.96" fill="#E6EEF2"><path d="M52.37,40.4c6.23,0,11.28,5.05,11.28,11.28,0,6.23-5.05,11.28-11.28,11.28-6.23,0-11.28-5.05-11.28-11.28s5.05-11.28,11.28-11.28"/><path d="M11.31,0c6.25,0,11.31,5.06,11.31,11.31,0,6.25-5.07,11.31-11.31,11.31C5.07,22.63,0,17.56,0,11.31,0,5.06,5.07,0,11.31,0"/><path d="M12.77,62.87c5.08-.62,9.17-4.72,9.8-9.8.7-6.37,3.35-12.35,7.88-16.88l5.73-5.73c4.58-4.58,10.7-7.15,17.15-7.72,4.95-.71,8.91-4.72,9.55-9.68.96-7.39-5.23-13.63-12.61-12.74-5.01.6-9.09,4.6-9.8,9.6-.75,6.17-3.43,11.94-7.83,16.33l-6.27,6.27c-4.54,4.54-10.55,7.19-16.93,7.89-5.08.62-9.19,4.72-9.81,9.8-.9,7.36,5.28,13.55,12.65,12.65"/><text x="80" y="54" font-family="Georgia" font-size="58">Prebel</text></svg>
+ <span class="t">Gestión Humana · Base de conocimiento</span>
+ <span class="st"><i></i>50 preguntas · el bot está al día</span>
+</header>
+<div class="field">
+ <div class="d" style="left:560px;top:80px;width:120px;height:120px"></div>
+ <div class="d" style="left:700px;top:180px;width:70px;height:70px"></div>
+ <div class="d s" style="left:620px;top:300px;width:90px;height:90px"></div>
+ <div class="d hot" style="left:470px;top:400px;width:140px;height:140px"></div>
+ <div class="d hot" style="left:640px;top:450px;width:80px;height:80px"></div>
+ <div class="d" style="left:760px;top:350px;width:56px;height:56px"></div>
+ <div class="d s" style="left:740px;top:560px;width:110px;height:110px"></div>
+ <div class="d" style="left:430px;top:600px;width:60px;height:60px"></div>
+ <div class="d" style="left:820px;top:90px;width:44px;height:44px"></div>
+ <div class="d s" style="left:560px;top:640px;width:40px;height:40px"></div>
+ <span class="lbl" style="left:500px;top:556px">Vacaciones</span>
+ <span class="lbl" style="left:730px;top:684px">Nómina</span>
+ <span class="lbl" style="left:640px;top:200px">Licencias</span>
+</div>
+<div class="hero"><h1>Cada respuesta<br>es una <em>gota</em><br>de lo que sabe.</h1>
+ <p>Busca como lo haría un empleado: se iluminan las preguntas que el bot usaría para responder.</p></div>
+<div class="q">vacaciones en dinero<span class="k">2 coincidencias</span></div>
+<aside class="panel">
+ <div class="ph"><b>Coincidencias</b><span>· vacaciones</span><span class="btn">+ Nueva pregunta</span></div>
+ <div class="r on"><div class="m"><span>GH-023 · VACACIONES</span><b>muy cercana</b></div><h3>¿Puedo recibir mis vacaciones en dinero?</h3><p>Sí, pero solo una parte: hasta la mitad se puede compensar en dinero; la otra mitad debes disfrutarla en tiempo…</p></div>
+ <div class="r on"><div class="m"><span>GH-024 · VACACIONES</span><b>cercana</b></div><h3>¿Puedo dividir mis vacaciones en varios períodos?</h3><p>Sí, por acuerdo con tu jefe inmediato y Gestión Humana, siempre que al menos 6 días hábiles…</p></div>
+ <div class="r"><div class="m"><span>GH-002 · VACACIONES</span><span>relacionada</span></div><h3>¿Cuántos días de vacaciones tengo al año?</h3><p>Tienes derecho a 15 días hábiles de vacaciones pagadas por cada año completo trabajado…</p></div>
+ <div class="r"><div class="m"><span>GH-042 · RETIRO</span><span>relacionada</span></div><h3>¿Cuándo y qué incluye el pago de mi liquidación?</h3><p>Incluye salarios pendientes, cesantías, intereses, prima proporcional y vacaciones pendientes…</p></div>
+ <div class="tools"><span>Importar Excel</span><span>Exportar</span><span>Ver todas</span></div>
+</aside>
+</body></html>

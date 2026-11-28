@@ -1,0 +1,98 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "skipped-heading",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/assigned.html"
+        ],
+        "createdAt": "2026-11-21T01:24:50.529Z",
+        "reason": "decision-page sketch, disposable fixture rendered as skeleton; not shipped (Claude, per impeccable fixture exception)"
+      },
+      {
+        "rule": "skipped-heading",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/model-pick.html"
+        ],
+        "createdAt": "2026-11-21T01:24:50.891Z",
+        "reason": "decision-page sketch, disposable fixture rendered as skeleton; not shipped (Claude, per impeccable fixture exception)"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/challenger-consola.html"
+        ],
+        "createdAt": "2026-11-21T01:24:51.227Z",
+        "reason": "decision-page sketch, disposable fixture rendered as skeleton; not shipped (Claude, per impeccable fixture exception)"
+      },
+      {
+        "rule": "kicker-above-heading",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/challenger-atlas.html"
+        ],
+        "createdAt": "2026-11-21T01:24:51.544Z",
+        "reason": "decision-page sketch, disposable fixture rendered as skeleton; not shipped (Claude, per impeccable fixture exception)"
+      },
+      {
+        "rule": "skipped-heading",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/challenger-atlas.html"
+        ],
+        "createdAt": "2026-11-21T01:24:51.860Z",
+        "reason": "decision-page sketch, disposable fixture rendered as skeleton; not shipped (Claude, per impeccable fixture exception)"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "public/index.html"
+        ],
+        "createdAt": "2026-11-21T01:54:46.901Z",
+        "reason": "Claude: the stripes draw literal objects of the chosen carné world (woven lanyard and the card's barcode), per the direction contract; not surface decoration"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "public/index.html"
+        ],
+        "createdAt": "2026-11-21T01:54:47.170Z",
+        "reason": "Claude: false positive on the import preview table; cells carry 9px/12px padding inside the bordered scroll wrapper"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "grotesk\",system-ui,sans-serif",
+        "files": [
+          "public/index.html"
+        ],
+        "createdAt": "2026-11-21T02:13:14.202Z",
+        "reason": "Claude: false positive; the stack is Familjen Grotesk, system-ui, sans-serif, declared in DESIGN.md on every type token; the detector split the quoted family name"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "#000",
+        "files": [
+          "public/index.html"
+        ],
+        "createdAt": "2026-11-21T02:49:06.224Z",
+        "reason": "Claude: false positive; #000 only appears in the tab strip mask-image (an alpha mask for the edge fade), never as a painted color"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "grotesk\",system-ui,sans-serif",
+        "files": [
+          "public/chat.html"
+        ],
+        "createdAt": "2026-11-21T03:06:31.298Z",
+        "reason": "Claude: false positive; the stack is Familjen Grotesk, system-ui, sans-serif, declared in DESIGN.md; the detector split the quoted family name"
+      }
+    ]
+  }
+}

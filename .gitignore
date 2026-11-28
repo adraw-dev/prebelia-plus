@@ -1,0 +1,18 @@
+# Secretos: nunca se suben
+.dev.vars
+**/.dev.vars
+
+# Dependencias y temporales
+node_modules/
+.wrangler/
+__pycache__/
+*.pyc
+
+# Generados
+chat-web/public/
+video/quantia-lanzamiento/out/*
+!video/quantia-lanzamiento/out/prebelia_lanzamiento_16x9.mp4
+!video/quantia-lanzamiento/out/prebelia_lanzamiento_9x16.mp4
+
+# Herramientas locales
+admin-web/.impeccable/questions/

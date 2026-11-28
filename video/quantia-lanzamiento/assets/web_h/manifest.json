@@ -1,0 +1,225 @@
+[
+ {
+  "i": 0,
+  "tag": "home",
+  "t": 0.434,
+  "nota": null
+ },
+ {
+  "i": 1,
+  "tag": "type",
+  "t": 1.042,
+  "nota": null
+ },
+ {
+  "i": 2,
+  "tag": "type",
+  "t": 1.443,
+  "nota": null
+ },
+ {
+  "i": 3,
+  "tag": "type",
+  "t": 1.769,
+  "nota": null
+ },
+ {
+  "i": 4,
+  "tag": "type",
+  "t": 2.181,
+  "nota": null
+ },
+ {
+  "i": 5,
+  "tag": "type",
+  "t": 2.489,
+  "nota": null
+ },
+ {
+  "i": 6,
+  "tag": "type",
+  "t": 2.961,
+  "nota": null
+ },
+ {
+  "i": 7,
+  "tag": "type",
+  "t": 3.33,
+  "nota": null
+ },
+ {
+  "i": 8,
+  "tag": "type",
+  "t": 3.842,
+  "nota": null
+ },
+ {
+  "i": 9,
+  "tag": "type",
+  "t": 4.207,
+  "nota": null
+ },
+ {
+  "i": 10,
+  "tag": "type",
+  "t": 4.773,
+  "nota": null
+ },
+ {
+  "i": 11,
+  "tag": "type",
+  "t": 5.219,
+  "nota": null
+ },
+ {
+  "i": 12,
+  "tag": "type",
+  "t": 5.7,
+  "nota": null
+ },
+ {
+  "i": 13,
+  "tag": "type",
+  "t": 6.204,
+  "nota": null
+ },
+ {
+  "i": 14,
+  "tag": "type",
+  "t": 6.67,
+  "nota": null
+ },
+ {
+  "i": 15,
+  "tag": "type",
+  "t": 7.063,
+  "nota": null
+ },
+ {
+  "i": 16,
+  "tag": "type",
+  "t": 7.686,
+  "nota": null
+ },
+ {
+  "i": 17,
+  "tag": "type",
+  "t": 8.219,
+  "nota": null
+ },
+ {
+  "i": 18,
+  "tag": "type",
+  "t": 8.668,
+  "nota": null
+ },
+ {
+  "i": 19,
+  "tag": "type",
+  "t": 9.005,
+  "nota": null
+ },
+ {
+  "i": 20,
+  "tag": "type",
+  "t": 9.305,
+  "nota": null
+ },
+ {
+  "i": 21,
+  "tag": "type",
+  "t": 9.718,
+  "nota": null
+ },
+ {
+  "i": 22,
+  "tag": "sent",
+  "t": 10.765,
+  "nota": [
+   210,
+   709,
+   840,
+   40
+  ]
+ },
+ {
+  "i": 23,
+  "tag": "thinking",
+  "t": 12.564,
+  "nota": [
+   210,
+   709,
+   840,
+   40
+  ]
+ },
+ {
+  "i": 24,
+  "tag": "answer",
+  "t": 23.878,
+  "nota": [
+   210,
+   709,
+   840,
+   40
+  ]
+ },
+ {
+  "i": 25,
+  "tag": "answer",
+  "t": 24.553,
+  "nota": [
+   210,
+   709,
+   840,
+   40
+  ]
+ },
+ {
+  "i": 26,
+  "tag": "answer",
+  "t": 25.442,
+  "nota": [
+   210,
+   709,
+   840,
+   40
+  ]
+ },
+ {
+  "i": 27,
+  "tag": "answer",
+  "t": 26.467,
+  "nota": [
+   210,
+   709,
+   840,
+   40
+  ]
+ },
+ {
+  "i": 28,
+  "tag": "answer",
+  "t": 27.314,
+  "nota": [
+   210,
+   709,
+   840,
+   40
+  ]
+ },
+ {
+  "i": 29,
+  "tag": "answer",
+  "t": 28.045,
+  "nota": [
+   210,
+   709,
+   840,
+   40
+  ]
+ },
+ {
+  "final_text": "Según la información de Prebel, la licencia de maternidad es de 18 semanas remuneradas, que pueden iniciar una o dos semanas antes de la fecha probable del parto según recomendación médica. El reconocimiento económico lo realiza la EPS si se cumplen los requisitos de ley.\n\nTe recomiendo confirmar el proceso y los requisitos con la Business Partner de tu sede o con Gestión Humana. ¿Quieres que te diga cómo proceder dentro de Prebel?\n\nLo saqué de (toca una para preguntarla):\nGH-090\n¿Cuánto dura la licencia de maternidad?\nGH-091\n¿Cuánto dura la licencia de paternidad?\nGH-088\n¿Quién me puede dar un permiso o licencia remunerada?\nCopiar"
+ }
+]
