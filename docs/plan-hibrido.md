@@ -71,7 +71,7 @@ Cada etapa tiene un criterio de salida. No se pasa a la siguiente sin cumplirlo.
 
 - Hecho: los dos `.dev.vars` salieron del historial de esta copia (el commit `a14587b` pasó a ser `3b2c748`) y ya no están en el control de versiones. Siguen en disco para correr en local.
 - Pendiente: rotar las llaves. Siguen en el historial del repositorio original `Desprotz/chatbot-prebelia`.
-- Pendiente: corregir el README, que todavía dice que las llaves vienen en `.dev.vars`.
+- Hecho: el README ya no dice que las llaves vienen en el repositorio.
 - Como el repositorio es público, **no se publica `admin-web` hasta terminar la etapa 3** (o hasta protegerla con Cloudflare Access): sus rutas no tienen control de acceso.
 - Modelo: el Flujo 3 (web) y el Flujo 2 de WhatsApp usan Groq `openai/gpt-oss-120b`; el Flujo 2 de prueba usa `llama-3.3-70b-versatile`.
 
@@ -136,6 +136,23 @@ Las 10 pruebas pasaron en un PostgreSQL local (PGlite) que imita los roles de Su
 - El chat (`chat.html`) sigue anónimo y el Flujo 3 no cambia.
 
 **Salida:** un empleado crea un trámite, ve su estado y no ve el de otro. El chat funciona como antes.
+
+**Avance al 27 de noviembre de 2026:**
+
+- **Página:** la fuente vive en `chat-web/paginas/tramites.html`, porque `public/` se borra en cada despliegue. `preparar.mjs` la copia a `public/tramites.html` y le aplica la misma revisión de enlaces a la administración que a `chat.html`.
+- **API**, en `chat-web/functions/api/` con la lógica en `admin-web/lib/tramites.js`. Reenvía el token del empleado a Supabase y no usa `service_role`.
+  - `GET /api/tramites`: sus trámites con el historial.
+  - `POST /api/tramites`: radica. La cédula la pone el servidor según la sesión; el navegador solo manda el tipo y el comentario.
+  - `GET /api/tramites/tipos`: el catálogo.
+  - `GET /api/config`: pública.
+- **Respuestas de error:** sin sesión, 401. Cuenta de Gestión Humana, 403: atiende desde la administración.
+- **`TRAMITES_ACTIVOS`:** está en `chat-web/wrangler.toml`. Si no vale `"true"`, `/api/tramites` responde 503, la página muestra "no disponible" y `/api/config` no expone Supabase. El chat no cambia.
+- **Enlace directo** a un trámite: `/tramites?tipo=<id>`. Queda listo para la etapa 6.
+- **Probado:**
+  - API con Supabase simulado: 17 casos. Incluyen: un empleado no ve los trámites de otro, se ignora la cédula o el estado que mande el navegador, la cuenta de gestor recibe 403, el interruptor apagado y Supabase caído.
+  - Sitio local con wrangler y el Supabase real: 401 sin token y con token falso; el chat sigue respondiendo (110 temas).
+  - La página con datos simulados en Día, Noche y celular: los 4 estados, una nota con HTML que se muestra como texto y el envío con su número de radicado.
+- **Probado por el dueño:** radicó con la cuenta real `1000000001`. En Supabase quedó `TR-63609F5D`: a su cédula, en estado `enviada`, con el responsable `angela-quintero` (puesto por el trigger), con su comentario y con el evento de radicación firmado por su cuenta.
 
 ### Etapa 5. Bandeja de Gestión Humana
 

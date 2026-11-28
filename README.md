@@ -25,8 +25,10 @@ Gestión Humana ──▶ admin-web (local) ──▶ Qdrant (carga y edita la b
 
 | Carpeta | Qué hay |
 |---|---|
-| `admin-web/` | Página de administración de la base (Cloudflare Pages + Functions). **No está publicada**: no tiene login. También contiene `public/chat.html`, la fuente del chat web. |
-| `chat-web/` | Proyecto que publica **solo el chat** (proyecto Pages `prebelia`). `npm run deploy` copia `admin-web/public/chat.html` como página de inicio. |
+| `admin-web/` | Página de administración de la base (Cloudflare Pages + Functions), con login de Gestión Humana (Supabase). **No está publicada.** También contiene `public/chat.html`, la fuente del chat web. |
+| `chat-web/` | Proyecto que publica el chat y la página de **trámites** de los empleados (proyecto Pages `prebelia`). `npm run deploy` copia `admin-web/public/chat.html` como página de inicio y `paginas/tramites.html` como `/tramites`. |
+| `supabase/` | Esquema, permisos por fila, datos de prueba y pruebas de la base de personas y trámites (ver `supabase/README.md` y `docs/plan-hibrido.md`). |
+| `docs/` | `plan-hibrido.md`: plan de la base híbrida (Qdrant para el conocimiento, Supabase para personas y trámites). |
 | `redireccion-quantia/` | Redirección 301 de la dirección vieja (`quantia-chat`) a la nueva. |
 | `flujos/` | Flujos de n8n exportados y las **instrucciones del agente** (`instrucciones_agente_whatsapp.txt` → Flujo 2, `instrucciones_agente_web.txt` → Flujo 3). |
 | `base_conocimiento/` | La base oficial en Excel/CSV (hoja "Pendientes Prebel" con 27 dudas por confirmar). |
@@ -46,7 +48,9 @@ npx wrangler pages dev --port 8788 --ip 127.0.0.1
 # administración: http://127.0.0.1:8788   ·   chat: http://127.0.0.1:8788/chat.html
 ```
 
-Las llaves ya vienen en `admin-web/.dev.vars` y `chat-web/.dev.vars` (incluidas a propósito en este repositorio privado): `QDRANT_URL`, `QDRANT_API_KEY`, `GEMINI_API_KEY`, `N8N_CHAT_URL` (Production URL del Chat Trigger del Flujo 3). Si alguna se cambia, actualiza los dos archivos y los secretos de Cloudflare.
+Las llaves van en `admin-web/.dev.vars` y `chat-web/.dev.vars`. **No están en el repositorio**: copia `admin-web/.dev.vars.example` y llénalo. Son `QDRANT_URL`, `QDRANT_API_KEY`, `GEMINI_API_KEY`, `N8N_CHAT_URL` (Production URL del Chat Trigger del Flujo 3), `SUPABASE_URL` y `SUPABASE_ANON_KEY`. Si alguna se cambia, actualiza los dos archivos y los secretos de Cloudflare.
+
+Para probar los trámites de los empleados: `cd chat-web && npm install && npm run dev`, y abre `http://127.0.0.1:8790/tramites`.
 
 ## Publicar el chat
 
@@ -58,6 +62,8 @@ npm run deploy
 ```
 
 Los secretos se cargan una vez con `npx wrangler pages secret bulk .dev.vars --project-name prebelia`.
+
+Los trámites (`/tramites`) se apagan sin tocar el chat cambiando `TRAMITES_ACTIVOS` a `"false"`, en `chat-web/wrangler.toml` o en Cloudflare.
 
 ## Cambiar las instrucciones del agente
 
@@ -75,4 +81,6 @@ Los secretos se cargan una vez con `npx wrangler pages secret bulk .dev.vars --p
 
 ## Datos sensibles
 
-Este repositorio es **privado** y debe seguir así: incluye las **llaves reales** de Qdrant y Gemini y la dirección del chat de n8n (`.dev.vars`), además de nombres, teléfonos y correos de personas de Gestión Humana. Quien tenga acceso al repositorio puede leer, cambiar o borrar la base de conocimiento en Qdrant. Si el repositorio se hace público o alguien sale del equipo, hay que **rotar las llaves** (crear nuevas en Qdrant y Google AI Studio y borrar las viejas).
+Las llaves (`.dev.vars`, `supabase/.env`) **no se suben**: están en `.gitignore`. La base de conocimiento incluye nombres, teléfonos y correos de personas de Gestión Humana.
+
+Las llaves reales de Qdrant, Gemini, Groq y WhatsApp sí quedaron en el historial del repositorio original (`chatbot-prebelia`), así que **hay que rotarlas** (etapa 0 de `docs/plan-hibrido.md`): crear nuevas y borrar las viejas.

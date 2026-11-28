@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PrebelIA · Mis trámites · Prebel</title>
+  <meta name="description" content="Solicita y sigue tus trámites de Gestión Humana de Prebel.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="marca/prebelia-simbolo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <script>
+    // Mismo tema que el chat (nace en Noche; respeta lo que la persona eligió antes).
+    (() => {
+      let t = null;
+      try { t = localStorage.getItem('gh-tema'); } catch {}
+      document.documentElement.dataset.theme = t === 'light' ? 'light' : 'dark';
+    })();
+  </script>
+  <style>
+    /* Misma paleta del chat: 60 % fondo profundo · 30 % azul Prebel · 10 % coral (acción) */
+    :root, :root[data-theme="dark"] {
+      --ground: #0A1720;
+      --ground-luz: #17364D;
+      --panel: #0F2230;
+      --panel-2: rgba(255, 255, 255, .055);
+      --line: rgba(115, 193, 215, .16);
+      --line-strong: rgba(115, 193, 215, .34);
+      --ink: #EAF2F7;
+      --ink-2: #BFD2DE;
+      --ink-3: #93AEBF;
+      --acento: #73C1D7;
+      --coral: #F0907E;
+      --coral-hover: #F4A693;
+      --on-coral: #2B120C;
+      --tema-activo: #EAF2F7;
+      --on-tema-activo: #0A1720;
+      --ok: #6CC9A6;
+      --ok-soft: rgba(108, 201, 166, .14);
+      --info-soft: rgba(115, 193, 215, .14);
+      --danger: #F68B80;
+      --danger-soft: rgba(246, 139, 128, .14);
+      --sombra: 0 18px 40px rgba(0, 0, 0, .35);
+      color-scheme: dark;
+    }
+    :root[data-theme="light"] {
+      --ground: #DCE7EE;
+      --ground-luz: #FFFFFF;
+      --panel: #FFFFFF;
+      --panel-2: rgba(31, 52, 69, .05);
+      --line: #C9D7E1;
+      --line-strong: #9FB4C3;
+      --ink: #0F1E28;
+      --ink-2: #2B4355;
+      --ink-3: #46607A;
+      --acento: #26718A;
+      --coral: #F0907E;
+      --coral-hover: #EC7A64;
+      --on-coral: #3A170F;
+      --tema-activo: #1F3445;
+      --on-tema-activo: #F2F7FA;
+      --ok: #24745B;
+      --ok-soft: #D9EFE6;
+      --info-soft: #DCEEF4;
+      --danger: #B3261E;
+      --danger-soft: #FBE4E1;
+      --sombra: 0 10px 28px rgba(15, 30, 40, .12);
+      color-scheme: light;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--ink);
+      font: 15.5px/1.6 "Familjen Grotesk", system-ui, sans-serif; -webkit-font-smoothing: antialiased; caret-color: var(--coral);
+      background: radial-gradient(75% 60% at 50% 0%, var(--ground-luz) 0%, var(--ground) 70%) fixed, var(--ground);
+    }
+    ::selection { background: var(--coral); color: var(--on-coral); }
+    :focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; border-radius: 6px; }
+    .ico { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .oculto { display: none !important; }
+
+    /* ---------- cabecera ---------- */
+    .cab { height: 66px; display: flex; align-items: center; gap: 12px; padding: 0 28px; }
+    .marca { display: block; height: 30px; flex: none; }
+    .marca img { height: 100%; width: auto; display: block; }
+    .marca .para-claro { display: none; }
+    :root[data-theme="light"] .marca .para-oscuro { display: none; }
+    :root[data-theme="light"] .marca .para-claro { display: block; }
+    .cab nav { margin-left: auto; display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .boton-cab {
+      color: var(--ink-2); font: inherit; font-size: 13.5px; font-weight: 600; text-decoration: none; white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px;
+      border: 1px solid var(--line); background: transparent; cursor: pointer; transition: border-color .2s ease, color .2s ease;
+    }
+    .boton-cab:hover { border-color: var(--coral); color: var(--ink); }
+    .cuenta { font-size: 13.5px; font-weight: 600; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 200px; }
+    .tema { display: inline-flex; padding: 3px; gap: 2px; border-radius: 999px; background: var(--panel-2); border: 1px solid var(--line); flex: none; }
+    .tema button {
+      border: 0; background: transparent; color: var(--ink-3); font: inherit; font-size: 13px; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; cursor: pointer;
+      transition: background-color .25s ease, color .25s ease;
+    }
+    .tema button .ico { width: 15px; height: 15px; }
+    .tema button[aria-pressed="true"] { background: var(--tema-activo); color: var(--on-tema-activo); }
+
+    /* ---------- contenido ---------- */
+    main { max-width: 920px; margin: 0 auto; padding: 24px 28px 64px; }
+    h1 { font-size: clamp(28px, 4vw, 38px); line-height: 1.15; margin: 8px 0 6px; letter-spacing: -.01em; }
+    h2 { font-size: 19px; margin: 0 0 14px; }
+    .intro { margin: 0 0 28px; color: var(--ink-2); max-width: 60ch; }
+    section + section { margin-top: 36px; }
+
+    .tarjeta { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--sombra); }
+
+    label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; color: var(--ink); }
+    label small { font-weight: 400; color: var(--ink-3); font-size: 13px; }
+    input, textarea {
+      font: inherit; font-weight: 400; color: var(--ink); background: var(--panel-2); width: 100%;
+      border: 1px solid var(--line-strong); border-radius: 12px; padding: 11px 14px; transition: border-color .2s ease;
+    }
+    input::placeholder, textarea::placeholder { color: var(--ink-3); }
+    input:focus, textarea:focus { outline: none; border-color: var(--coral); }
+    textarea { resize: vertical; min-height: 110px; line-height: 1.55; }
+
+    .btn {
+      font: inherit; font-weight: 700; font-size: 14.5px; cursor: pointer; white-space: nowrap; height: 46px; padding: 0 18px;
+      border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border: 1px solid var(--line-strong); background: transparent; color: var(--ink-2); transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+    }
+    .btn:hover { border-color: var(--coral); color: var(--ink); }
+    .btn:disabled { opacity: .55; cursor: not-allowed; }
+    .btn.principal { background: var(--coral); border-color: var(--coral); color: var(--on-coral); }
+    .btn.principal:hover:not(:disabled) { background: var(--coral-hover); border-color: var(--coral-hover); }
+
+    .aviso { margin: 0; border-radius: 12px; padding: 11px 14px; font-size: 14.5px; }
+    .aviso.error { background: var(--danger-soft); color: var(--danger); }
+    .aviso.ok { background: var(--ok-soft); color: var(--ok); }
+    .aviso.info { background: var(--info-soft); color: var(--ink-2); }
+
+    /* ingreso */
+    .ingreso { width: min(420px, 100%); margin: 6vh auto 0; padding: 30px 28px 28px; display: grid; gap: 16px; }
+    .ingreso img { width: 40px; height: 40px; }
+    .ingreso h1 { font-size: 26px; margin: 0; }
+    .ingreso > p { margin: -8px 0 4px; color: var(--ink-2); }
+
+    /* catálogo */
+    .catalogo { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+    .tipo {
+      font: inherit; text-align: left; color: var(--ink); cursor: pointer; padding: 16px 18px; display: grid; gap: 4px; align-content: start;
+      background: var(--panel); border: 1px solid var(--line); border-radius: 16px; transition: border-color .2s ease, transform .2s ease;
+    }
+    .tipo:hover { border-color: var(--coral); transform: translateY(-1px); }
+    .tipo[aria-pressed="true"] { border-color: var(--coral); box-shadow: inset 0 0 0 1px var(--coral); }
+    .tipo strong { font-size: 16px; }
+    .tipo span { font-size: 14px; color: var(--ink-3); line-height: 1.45; }
+    .solicitud { margin-top: 14px; padding: 20px; display: grid; gap: 14px; }
+    .solicitud h3 { margin: 0; font-size: 17px; }
+    .contador { justify-self: end; font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 500; color: var(--ink-3); }
+    .acciones { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+
+    /* mis trámites */
+    .lista { display: grid; gap: 12px; }
+    .tramite { padding: 18px 20px; display: grid; gap: 10px; }
+    .tramite-cab { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .tramite-cab strong { font-size: 16.5px; margin-right: auto; }
+    .radicado { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--ink-3); }
+    .estado { font-size: 12.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--panel-2); color: var(--ink-2); border: 1px solid var(--line); }
+    .estado.revision { background: var(--info-soft); color: var(--acento); border-color: transparent; }
+    .estado.aprobada { background: var(--ok-soft); color: var(--ok); border-color: transparent; }
+    .estado.rechazada { background: var(--danger-soft); color: var(--danger); border-color: transparent; }
+    .dato { margin: 0; font-size: 14.5px; color: var(--ink-2); white-space: pre-wrap; overflow-wrap: anywhere; }
+    .nota { margin: 0; font-size: 14.5px; padding: 10px 12px; border-radius: 12px; background: var(--panel-2); border-left: 3px solid var(--coral); white-space: pre-wrap; overflow-wrap: anywhere; }
+    .nota b { display: block; font-size: 12.5px; color: var(--ink-3); }
+    .pasos { list-style: none; margin: 0; padding: 0; display: flex; gap: 6px 18px; flex-wrap: wrap; font-size: 13px; color: var(--ink-3); }
+    .pasos li { display: inline-flex; align-items: center; gap: 6px; }
+    .pasos li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--line-strong); }
+    .pasos li:last-child { color: var(--ink); }
+    .pasos li:last-child::before { background: var(--coral); }
+    .vacio { padding: 24px; text-align: center; color: var(--ink-3); }
+    .actualizado { font-size: 12.5px; color: var(--ink-3); margin: 8px 0 0; }
+
+    @media (max-width: 720px) {
+      .cab { padding: 0 16px; gap: 8px; }
+      .marca { height: 24px; }
+      .boton-cab span, .tema button span, .cuenta { display: none; }
+      .boton-cab { padding: 7px 9px; }
+      main { padding: 16px 16px 48px; }
+      .ingreso { margin-top: 2vh; padding: 24px 20px; }
+      .acciones .btn { flex: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 18.5 3.5 21l3.2-1.3A9 9 0 1 0 5 18.5Z"/><path d="M8.5 11h7M8.5 14h4"/></symbol>
+    <symbol id="i-salir" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l4-4-4-4M14 12H4"/></symbol>
+    <symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2m0 15v2M4.6 4.6 6 6m12 12 1.4 1.4M2.5 12h2m15 0h2M4.6 19.4 6 18M18 6l1.4-1.4"/></symbol>
+    <symbol id="i-luna" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol>
+  </svg>
+
+  <header class="cab">
+    <a class="marca" href="./" aria-label="PrebelIA, ir al chat"><img class="para-oscuro" src="marca/prebelia-logo-light.png" alt=""><img class="para-claro" src="marca/prebelia-logo.png" alt=""></a>
+    <nav>
+      <span class="cuenta oculto" id="cuenta"></span>
+      <a class="boton-cab" href="./"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg><span>Ir al chat</span></a>
+      <button class="boton-cab oculto" type="button" id="btnSalir" aria-label="Salir"><svg class="ico" aria-hidden="true"><use href="#i-salir"/></svg><span>Salir</span></button>
+      <div class="tema" role="group" aria-label="Tema de la página">
+        <button type="button" data-tema="light" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-sol"/></svg><span>Día</span></button>
+        <button type="button" data-tema="dark" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-luna"/></svg><span>Noche</span></button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Sin sesión solo se ve esto. -->
+    <form class="tarjeta ingreso oculto" id="ingreso" novalidate aria-labelledby="ingresoTitulo">
+      <img src="marca/prebelia-simbolo.svg" alt="">
+      <h1 id="ingresoTitulo">Tus trámites de Gestión Humana</h1>
+      <p>Ingresa para solicitar un trámite y ver en qué va.</p>
+      <label>Cédula
+        <input id="ingUsuario" inputmode="numeric" autocomplete="username" required>
+      </label>
+      <label>Contraseña
+        <input id="ingClave" type="password" autocomplete="current-password" required>
+      </label>
+      <p class="aviso error oculto" id="ingError" role="alert"></p>
+      <button class="btn principal" type="submit" id="ingBoton">Ingresar</button>
+    </form>
+
+    <p class="aviso info oculto" id="noDisponible" role="status"></p>
+
+    <div class="oculto" id="app">
+      <h1 id="saludo">Tus trámites</h1>
+      <p class="intro">Elige un trámite para enviárselo a Gestión Humana. Aquí mismo verás cuando lo revisen y su respuesta.</p>
+
+      <section aria-labelledby="tSolicitar">
+        <h2 id="tSolicitar">Solicitar un trámite</h2>
+        <div class="catalogo" id="catalogo"></div>
+        <form class="tarjeta solicitud oculto" id="solicitud" novalidate>
+          <h3 id="solTitulo"></h3>
+          <p class="dato" id="solDescripcion"></p>
+          <label>Comentario <small>Opcional. Por ejemplo, a quién va dirigido o el motivo.</small>
+            <textarea id="solComentario" maxlength="2000"></textarea>
+            <span class="contador" id="solContador">0 / 2000</span>
+          </label>
+          <p class="aviso error oculto" id="solError" role="alert"></p>
+          <div class="acciones">
+            <button class="btn" type="button" id="solCancelar">Cancelar</button>
+            <button class="btn principal" type="submit" id="solEnviar">Enviar solicitud</button>
+          </div>
+        </form>
+        <p class="aviso ok oculto" id="solListo" role="status" style="margin-top:14px"></p>
+      </section>
+
+      <section aria-labelledby="tMios">
+        <h2 id="tMios">Mis trámites</h2>
+        <div class="lista" id="lista" aria-live="polite"></div>
+        <p class="actualizado" id="actualizado"></p>
+      </section>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.min.js"
+          integrity="sha384-UagCvVPT5XXA0Hx+nJYUAGBFseHT9zBgpJMSebsAxl9lciTwbT+39j5VfRjdP5Tp" crossorigin="anonymous"></script>
+  <script>
+  (() => {
+    const $ = (id) => document.getElementById(id);
+    const raiz = document.documentElement;
+    // Correo de las cuentas de la demo (decisión D1): <cédula>@prebelia.demo. Si escriben un correo, se usa tal cual.
+    const DOMINIO_DEMO = 'prebelia.demo';
+    const REFRESCO_MS = 20000;
+    const ESTADOS = { enviada: 'Enviada', revision: 'En revisión', aprobada: 'Aprobada', rechazada: 'Rechazada' };
+    let sb = null;
+    let tipos = [];
+    let elegido = null;
+    let temporizador = null;
+
+    // Todo el contenido se arma con textContent: los comentarios y notas nunca se interpretan como HTML.
+    function el(tag, props = {}, ...hijos) {
+      const n = document.createElement(tag);
+      for (const [k, v] of Object.entries(props)) {
+        if (v == null || v === false) continue;
+        if (k === 'class') n.className = v;
+        else if (k.startsWith('on')) n.addEventListener(k.slice(2), v);
+        else n.setAttribute(k, v === true ? '' : v);
+      }
+      for (const h of hijos.flat()) if (h != null && h !== false) n.append(h);
+      return n;
+    }
+    const fecha = (iso) => new Date(iso).toLocaleString('es-CO', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false });
+    function aviso(id, texto) {
+      $(id).textContent = texto || '';
+      $(id).classList.toggle('oculto', !texto);
+    }
+
+    // ---------- tema Día / Noche (compartido con el chat) ----------
+    function aplicarTema(t) {
+      raiz.dataset.theme = t;
+      document.querySelectorAll('.tema button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tema === t)));
+      try { localStorage.setItem('gh-tema', t); } catch {}
+    }
+    document.querySelectorAll('.tema button').forEach((b) => b.addEventListener('click', () => aplicarTema(b.dataset.tema)));
+    aplicarTema(raiz.dataset.theme);
+
+    // ---------- sesión ----------
+    async function api(ruta, opciones = {}) {
+      const { data } = await sb.auth.getSession();
+      const t = data.session?.access_token;
+      const res = await fetch(ruta, {
+        ...opciones,
+        headers: { 'content-type': 'application/json', ...(t ? { authorization: `Bearer ${t}` } : {}) },
+      });
+      const cuerpo = await res.json().catch(() => ({}));
+      if (res.status === 401) mostrarIngreso(cuerpo.error || 'Tu sesión venció. Vuelve a iniciar sesión.');
+      if (!res.ok) {
+        const e = new Error(cuerpo.error || `Error ${res.status}`);
+        e.status = res.status;
+        throw e;
+      }
+      return cuerpo;
+    }
+
+    function detenerRefresco() {
+      clearInterval(temporizador);
+      temporizador = null;
+    }
+
+    function mostrarIngreso(mensaje = '') {
+      detenerRefresco();
+      $('app').classList.add('oculto');
+      $('cuenta').classList.add('oculto');
+      $('btnSalir').classList.add('oculto');
+      $('lista').replaceChildren();
+      $('catalogo').replaceChildren();
+      $('ingreso').classList.remove('oculto');
+      aviso('ingError', mensaje);
+      $('ingBoton').disabled = false;
+      $('ingBoton').textContent = 'Ingresar';
+    }
+
+    function noDisponible(mensaje) {
+      $('ingreso').classList.add('oculto');
+      $('app').classList.add('oculto');
+      aviso('noDisponible', mensaje);
+    }
+
+    async function entrar() {
+      let datos;
+      try {
+        datos = await api('/api/tramites');
+      } catch (err) {
+        await sb.auth.signOut().catch(() => {});
+        if (err.status === 503) return noDisponible(err.message);
+        mostrarIngreso(err.message);
+        return;
+      }
+      $('ingreso').classList.add('oculto');
+      $('app').classList.remove('oculto');
+      $('cuenta').textContent = datos.empleado.nombre;
+      $('cuenta').classList.remove('oculto');
+      $('btnSalir').classList.remove('oculto');
+      $('saludo').textContent = `Hola, ${datos.empleado.nombre.split(' ')[0]}`;
+      $('ingClave').value = '';
+      pintarTramites(datos.tramites);
+      try {
+        tipos = (await api('/api/tramites/tipos')).tipos;
+      } catch (err) {
+        tipos = [];
+        $('catalogo').replaceChildren(el('p', { class: 'aviso error' }, `No se pudo cargar el catálogo: ${err.message}`));
+      }
+      if (tipos.length) pintarCatalogo();
+      // Enlace directo a un trámite (por ejemplo, desde una respuesta del chat): tramites?tipo=certificado-laboral
+      const pedido = new URLSearchParams(location.search).get('tipo');
+      if (pedido && tipos.some((t) => t.id === pedido)) elegir(pedido);
+      detenerRefresco();
+      temporizador = setInterval(() => { if (!document.hidden) recargar(); }, REFRESCO_MS);
+    }
+
+    async function recargar() {
+      try {
+        pintarTramites((await api('/api/tramites')).tramites);
+      } catch {
+        /* sin red: se queda con la última lista; si la sesión venció, api() ya mostró el ingreso */
+      }
+    }
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && temporizador) recargar(); });
+
+    $('ingreso').addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const usuario = $('ingUsuario').value.trim();
+      const clave = $('ingClave').value;
+      if (!usuario || !clave) return aviso('ingError', 'Escribe tu cédula y tu contraseña.');
+      const correo = usuario.includes('@') ? usuario : `${usuario.replace(/\D/g, '')}@${DOMINIO_DEMO}`;
+      $('ingBoton').disabled = true;
+      $('ingBoton').textContent = 'Ingresando…';
+      aviso('ingError', '');
+      try {
+        const { error } = await sb.auth.signInWithPassword({ email: correo, password: clave });
+        if (error) {
+          mostrarIngreso(error.status === 400 ? 'Cédula o contraseña incorrecta.' : 'No se pudo iniciar sesión. Revisa tu conexión e intenta de nuevo.');
+          $('ingClave').select();
+          return;
+        }
+      } catch {
+        mostrarIngreso('No se pudo iniciar sesión. Revisa tu conexión e intenta de nuevo.');
+        return;
+      }
+      await entrar();
+    });
+
+    $('btnSalir').addEventListener('click', async () => {
+      await sb.auth.signOut().catch(() => {});
+      cerrarSolicitud();
+      aviso('solListo', '');
+      mostrarIngreso();
+      $('ingUsuario').focus();
+    });
+
+    // ---------- catálogo y solicitud ----------
+    function pintarCatalogo() {
+      $('catalogo').replaceChildren(...tipos.map((t) =>
+        el('button', { type: 'button', class: 'tipo', 'aria-pressed': String(elegido?.id === t.id), 'data-id': t.id, onclick: () => elegir(t.id) },
+          el('strong', {}, t.nombre),
+          t.descripcion ? el('span', {}, t.descripcion) : null)));
+    }
+
+    function elegir(id) {
+      elegido = tipos.find((t) => t.id === id) || null;
+      if (!elegido) return;
+      pintarCatalogo();
+      $('solTitulo').textContent = elegido.nombre;
+      $('solDescripcion').textContent = elegido.descripcion || '';
+      $('solComentario').value = '';
+      $('solContador').textContent = '0 / 2000';
+      aviso('solError', '');
+      aviso('solListo', '');
+      $('solicitud').classList.remove('oculto');
+      $('solComentario').focus({ preventScroll: true });
+      $('solicitud').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' });
+    }
+
+    function cerrarSolicitud() {
+      elegido = null;
+      $('solicitud').classList.add('oculto');
+      if (tipos.length) pintarCatalogo();
+    }
+
+    $('solComentario').addEventListener('input', () => { $('solContador').textContent = `${$('solComentario').value.length} / 2000`; });
+    $('solCancelar').addEventListener('click', cerrarSolicitud);
+
+    $('solicitud').addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      if (!elegido) return;
+      $('solEnviar').disabled = true;
+      $('solEnviar').textContent = 'Enviando…';
+      aviso('solError', '');
+      try {
+        const { tramite } = await api('/api/tramites', {
+          method: 'POST',
+          body: JSON.stringify({ tipo_id: elegido.id, comentario: $('solComentario').value }),
+        });
+        cerrarSolicitud();
+        aviso('solListo', `Listo: enviamos tu solicitud de ${tramite.titulo} a Gestión Humana. Tu número de radicado es ${tramite.id}.`);
+        await recargar();
+      } catch (err) {
+        if (err.status !== 401) aviso('solError', err.message);
+      } finally {
+        $('solEnviar').disabled = false;
+        $('solEnviar').textContent = 'Enviar solicitud';
+      }
+    });
+
+    // ---------- mis trámites ----------
+    function pintarTramites(lista) {
+      $('actualizado').textContent = `Se actualiza solo cada 20 segundos · última vez ${new Date().toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit', hour12: false })}`;
+      if (!lista.length) {
+        $('lista').replaceChildren(el('div', { class: 'tarjeta vacio' }, 'Todavía no has solicitado trámites.'));
+        return;
+      }
+      $('lista').replaceChildren(...lista.map((t) => el('article', { class: 'tarjeta tramite' },
+        el('div', { class: 'tramite-cab' },
+          el('strong', {}, t.titulo),
+          el('span', { class: 'radicado' }, t.id),
+          el('span', { class: `estado ${t.estado}` }, ESTADOS[t.estado] || t.estado)),
+        t.comentario ? el('p', { class: 'dato' }, t.comentario) : null,
+        t.nota_gh ? el('p', { class: 'nota' }, el('b', {}, 'Respuesta de Gestión Humana'), t.nota_gh) : null,
+        el('ol', { class: 'pasos', 'aria-label': 'Historial' },
+          (t.tramite_eventos?.length ? t.tramite_eventos : [{ estado: t.estado, creado: t.creada }])
+            .map((e) => el('li', {}, `${ESTADOS[e.estado] || e.estado} · ${fecha(e.creado)}`))))));
+    }
+
+    // ---------- arranque ----------
+    (async () => {
+      let cfg;
+      try {
+        const r = await fetch('/api/config');
+        cfg = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(cfg.error || `Error ${r.status}`);
+      } catch (err) {
+        return noDisponible(`Los trámites no están disponibles por ahora (${err.message}).`);
+      }
+      if (!cfg.tramitesActivos) {
+        return noDisponible('Los trámites no están disponibles por ahora. Si es urgente, escríbele a Gestión Humana. Puedes seguir usando el chat.');
+      }
+      if (!window.supabase?.createClient) {
+        return noDisponible('No se pudo cargar el inicio de sesión. Revisa tu conexión y recarga la página.');
+      }
+      sb = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey, {
+        auth: { persistSession: true, autoRefreshToken: true, storageKey: 'prebelia-tramites-sesion' },
+      });
+      const { data } = await sb.auth.getSession();
+      if (data.session) await entrar();
+      else {
+        mostrarIngreso();
+        $('ingUsuario').focus();
+      }
+    })();
+  })();
+  </script>
+</body>
+</html>

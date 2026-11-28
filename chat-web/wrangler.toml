@@ -4,6 +4,10 @@ compatibility_date = "2025-06-01"
 
 [vars]
 QDRANT_COLLECTION = "gestion_humana"
+# Trámites de los empleados (/tramites y /api/tramites). Con "false" se apagan sin tocar el chat
+# (plan de reversión, docs/plan-hibrido.md). Para apagarlos sin publicar código, cámbialo en Cloudflare.
+TRAMITES_ACTIVOS = "true"
 
-# Solo el chat público. La administración (admin-web) NO se publica aquí.
-# Secretos en Cloudflare: QDRANT_URL, QDRANT_API_KEY, GEMINI_API_KEY, N8N_CHAT_URL
+# Solo el chat público y la página de trámites. La administración (admin-web) NO se publica aquí.
+# Secretos en Cloudflare: QDRANT_URL, QDRANT_API_KEY, GEMINI_API_KEY, N8N_CHAT_URL,
+#                         SUPABASE_URL, SUPABASE_ANON_KEY (públicas; la clave service_role NO va aquí)
