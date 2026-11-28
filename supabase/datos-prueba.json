@@ -1,0 +1,22 @@
+{
+  "_nota": "Personas, cédulas y celulares FICTICIOS (decisión D7). Solo para la demo: la contraseña es la misma cédula (decisión D1). Las cuentas de Gestión Humana usan nombres genéricos. codigo_gh queda en null hasta copiar el GH-### real de cada pregunta desde la administración.",
+  "empleados": [
+    { "cedula": "1000000001", "nombre": "Laura Gómez", "cargo": "Operaria de envasado", "area": "Producción", "nomina": "operativo", "sede": "productora", "lider": false, "ingreso": "2021-03-15", "celular": "573000000001" },
+    { "cedula": "1000000002", "nombre": "Andrés Restrepo", "cargo": "Analista de compras", "area": "Abastecimiento", "nomina": "administrativo", "sede": "comercial", "lider": true, "ingreso": "2019-08-01", "celular": "573000000002" },
+    { "cedula": "1000000003", "nombre": "Valentina Ríos", "cargo": "Mercaconsultora", "area": "Impulso y mercadeo", "nomina": "impulso", "sede": "fuera_sede", "lider": false, "ingreso": "2023-02-20", "celular": "573000000003" },
+    { "cedula": "1000000004", "nombre": "Santiago Mejía", "cargo": "Practicante de calidad", "area": "Calidad", "nomina": "practicante", "sede": "rionegro", "lider": false, "ingreso": "2026-07-01", "celular": "573000000004" }
+  ],
+  "gestores": [
+    { "cedula": "2000000001", "nombre": "Gestión Humana", "cargo": "Administración de trámites (ve todos)", "contacto_id": null, "admin": true },
+    { "cedula": "2000000002", "nombre": "Nómina operativa", "cargo": "Nómina, personal operativo", "contacto_id": "angela-quintero", "admin": false }
+  ],
+  "tipos_tramite": [
+    { "id": "certificado-laboral", "nombre": "Certificado laboral", "descripcion": "Constancia de tu vínculo laboral con Prebel.", "codigo_gh": null, "contacto_id": "angela-quintero", "activo": true, "orden": 10 },
+    { "id": "retiro-cesantias", "nombre": "Retiro de cesantías", "descripcion": "Retiro de cesantías por vivienda, reforma, predial, crédito hipotecario o gastos notariales.", "codigo_gh": null, "contacto_id": "lucia-mejia", "activo": true, "orden": 20 },
+    { "id": "auxilio-visual-odontologico", "nombre": "Auxilio visual u odontológico", "descripcion": "Auxilio anual para gastos visuales u odontológicos tuyos o de tu familia.", "codigo_gh": null, "contacto_id": "stefanny-pulgarin", "activo": true, "orden": 30 }
+  ],
+  "tramites": [
+    { "id": "TR-DEMO0001", "cedula": "1000000001", "tipo_id": "certificado-laboral", "estado": "aprobada", "dias": 6, "nota_gh": "Tu certificado ya está listo. Te lo enviamos al correo." },
+    { "id": "TR-DEMO0002", "cedula": "1000000003", "tipo_id": "retiro-cesantias", "comentario": "Es para la reforma de la cocina.", "estado": "revision", "dias": 2, "nota_gh": "Recibimos tu solicitud. Estamos revisando los soportes de la reforma." }
+  ]
+}

@@ -289,6 +289,16 @@ export async function listar(env) {
   return { coleccion: cfg.coleccion, registros };
 }
 
+// Lista pública para los temas del chat: solo código, pregunta y categoría (nunca las respuestas).
+export async function temas(env) {
+  const { registros } = await listar(env);
+  return {
+    registros: registros
+      .filter((r) => r.tipo === 'pregunta')
+      .map(({ tipo, codigo, pregunta, categoria }) => ({ tipo, codigo, pregunta, categoria })),
+  };
+}
+
 export async function crear(env, datosEntrada) {
   const cfg = config(env);
   const datos = validar(datosEntrada);

@@ -640,7 +640,7 @@
       const previo = leer('quantia-chat');
       if (previo?.historial) { sesion = previo.sesion; historial = previo.historial; }
       try {
-        const res = await fetch('/api/preguntas');
+        const res = await fetch('/api/temas');
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || 'sin datos');
         preguntas = data.registros.filter((r) => r.tipo === 'pregunta');

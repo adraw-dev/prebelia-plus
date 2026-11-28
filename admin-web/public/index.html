@@ -137,6 +137,25 @@
     }
     .tema button .ico { width: 15px; height: 15px; }
     .tema button[aria-pressed="true"] { background: var(--on-deep); color: var(--deep); }
+    .cuenta { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; color: var(--on-deep-2); white-space: nowrap; min-width: 0; }
+    .cuenta-nombre { font-weight: 600; color: var(--on-deep); overflow: hidden; text-overflow: ellipsis; max-width: 180px; }
+    .salir {
+      font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; color: var(--on-deep);
+      background: transparent; border: 1px solid rgba(255, 255, 255, .28); border-radius: 999px; padding: 6px 12px;
+      transition: background-color .2s ease, border-color .2s ease;
+    }
+    .salir:hover { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .5); }
+
+    /* ---------- ingreso (sin sesión no se muestra nada de la base) ---------- */
+    .ingreso { min-height: calc(100vh - 66px); display: grid; place-items: center; padding: 32px 16px; background: var(--ground); }
+    .ingreso-caja {
+      width: min(400px, 100%); background: var(--panel); border-radius: 20px; padding: 32px 28px 28px;
+      box-shadow: var(--shadow-1); display: grid; gap: 16px;
+    }
+    .ingreso-simbolo { width: 40px; height: 40px; color: var(--coral); }
+    .ingreso-caja h1 { margin: 0; font-size: 24px; line-height: 1.2; color: var(--ink); }
+    .ingreso-caja > p { margin: -8px 0 4px; color: var(--ink-2); font-size: 15px; }
+    .ingreso-caja .btn.principal { justify-content: center; width: 100%; }
 
     /* ---------- disposición ---------- */
     .app { display: grid; grid-template-columns: 400px minmax(0, 1fr); height: calc(100vh - 66px); min-height: 520px; }
@@ -400,6 +419,7 @@
       .ir-chat { padding: 7px 9px; }
       .estado-corto { display: inline; }
       .tema button span { display: none; }
+      .cuenta-nombre { display: none; }
       .app { display: block; height: auto; }
       .escena { padding: 18px 16px 20px; gap: 14px; justify-content: flex-start; }
       .colgante, .piso, .simbolo-fondo { display: none; }
@@ -467,14 +487,32 @@
     <span class="div" aria-hidden="true"></span>
     <span class="sub">Base de conocimiento · Gestión Humana</span>
     <a class="ir-chat" href="chat.html" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg><span>Abrir el chat</span></a>
-    <div class="estado" id="estado"><i></i><span id="estadoTexto">Conectando…</span><span class="estado-corto" id="estadoCorto">…</span></div>
+    <div class="estado oculto" id="estado"><i></i><span id="estadoTexto">Conectando…</span><span class="estado-corto" id="estadoCorto">…</span></div>
     <div class="tema" role="group" aria-label="Tema de la página">
       <button type="button" data-tema="light" aria-pressed="false"><svg class="ico"><use href="#i-sol"/></svg><span>Día</span></button>
       <button type="button" data-tema="dark" aria-pressed="false"><svg class="ico"><use href="#i-luna"/></svg><span>Noche</span></button>
     </div>
+    <div class="cuenta oculto" id="cuenta"><span class="cuenta-nombre" id="cuentaNombre"></span><button type="button" class="salir" id="btnSalir">Salir</button></div>
   </header>
 
-  <div class="app">
+  <!-- Ingreso de Gestión Humana: sin sesión no se muestra ni se pide nada de la base. -->
+  <section class="ingreso oculto" id="ingreso" aria-labelledby="ingresoTitulo">
+    <form class="ingreso-caja" id="formIngreso" novalidate>
+      <svg class="ingreso-simbolo" aria-hidden="true"><use href="#i-simbolo"/></svg>
+      <h1 id="ingresoTitulo">Ingresa a la base de conocimiento</h1>
+      <p>Solo para el equipo de Gestión Humana.</p>
+      <label>Cédula
+        <input id="ingUsuario" inputmode="numeric" autocomplete="username" required>
+      </label>
+      <label>Contraseña
+        <input id="ingClave" type="password" autocomplete="current-password" required>
+      </label>
+      <p class="error-form oculto" id="ingError" role="alert"></p>
+      <button class="btn principal" type="submit" id="ingBoton">Ingresar</button>
+    </form>
+  </section>
+
+  <div class="app oculto" id="app">
     <section class="escena" id="escena" aria-label="Carné del asistente">
       <span class="burbuja b1" aria-hidden="true"></span>
       <span class="burbuja b2" aria-hidden="true"></span>
@@ -650,6 +688,8 @@
   <div id="toasts" aria-live="polite"></div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.min.js"
+          integrity="sha384-UagCvVPT5XXA0Hx+nJYUAGBFseHT9zBgpJMSebsAxl9lciTwbT+39j5VfRjdP5Tp" crossorigin="anonymous"></script>
   <script>
   (() => {
     const $ = (id) => document.getElementById(id);
@@ -690,12 +730,105 @@
       setTimeout(() => t.remove(), tipo === 'error' ? 7000 : 3600);
     }
 
+    // ---------- sesión de Gestión Humana (Supabase) ----------
+    // Correo de las cuentas de la demo (decisión D1): <cédula>@prebelia.demo. Si escriben un correo, se usa tal cual.
+    const DOMINIO_DEMO = 'prebelia.demo';
+    let sb = null;
+
+    async function token() {
+      if (!sb) return null;
+      const { data } = await sb.auth.getSession();
+      return data.session?.access_token ?? null;
+    }
+
     async function api(ruta, opciones = {}) {
-      const res = await fetch(ruta, { headers: { 'content-type': 'application/json' }, ...opciones });
+      const t = await token();
+      const res = await fetch(ruta, {
+        ...opciones,
+        headers: { 'content-type': 'application/json', ...(t ? { authorization: `Bearer ${t}` } : {}) },
+      });
       const data = await res.json().catch(() => ({}));
+      if (res.status === 401 && sb) mostrarIngreso(data.error || 'Tu sesión venció. Vuelve a iniciar sesión.');
       if (!res.ok) throw new Error(data.error || `Error ${res.status}`);
       return data;
     }
+
+    function mostrarIngreso(mensaje = '') {
+      $('app').classList.add('oculto');
+      $('cuenta').classList.add('oculto');
+      $('estado').className = 'estado oculto';
+      $('ingreso').classList.remove('oculto');
+      registros = [];
+      $('lista').replaceChildren();
+      $('avisos').replaceChildren();
+      document.querySelectorAll('dialog[open]').forEach((d) => d.close());
+      $('ingError').textContent = mensaje;
+      $('ingError').classList.toggle('oculto', !mensaje);
+      $('ingBoton').disabled = false;
+      $('ingBoton').textContent = 'Ingresar';
+    }
+
+    function mostrarApp(gestor) {
+      $('ingreso').classList.add('oculto');
+      $('app').classList.remove('oculto');
+      $('cuentaNombre').textContent = gestor.nombre;
+      $('cuenta').title = `${gestor.nombre} · ${gestor.cargo}`;
+      $('cuenta').classList.remove('oculto');
+      $('estado').classList.remove('oculto');
+      $('ingClave').value = '';
+    }
+
+    // Con la sesión de Supabase pide /api/sesion: el servidor confirma que la cuenta es de Gestión Humana.
+    async function entrar() {
+      let gestor;
+      try {
+        gestor = (await api('/api/sesion')).gestor;
+      } catch (err) {
+        await sb.auth.signOut().catch(() => {});
+        mostrarIngreso(err.message);
+        return;
+      }
+      mostrarApp(gestor);
+      ajustarCarne();
+      animarFilas = true;
+      const ok = await revisarEstado();
+      if (ok) await cargar();
+      else $('lista').replaceChildren();
+      ajustarCarne();
+    }
+
+    $('formIngreso').addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const usuario = $('ingUsuario').value.trim();
+      const clave = $('ingClave').value;
+      if (!usuario || !clave) {
+        $('ingError').textContent = 'Escribe tu cédula y tu contraseña.';
+        $('ingError').classList.remove('oculto');
+        return;
+      }
+      const correo = usuario.includes('@') ? usuario : `${usuario.replace(/\D/g, '')}@${DOMINIO_DEMO}`;
+      $('ingBoton').disabled = true;
+      $('ingBoton').textContent = 'Ingresando…';
+      $('ingError').classList.add('oculto');
+      try {
+        const { error } = await sb.auth.signInWithPassword({ email: correo, password: clave });
+        if (error) {
+          mostrarIngreso(error.status === 400 ? 'Cédula o contraseña incorrecta.' : 'No se pudo iniciar sesión. Revisa tu conexión e intenta de nuevo.');
+          $('ingClave').select();
+          return;
+        }
+      } catch {
+        mostrarIngreso('No se pudo iniciar sesión. Revisa tu conexión e intenta de nuevo.');
+        return;
+      }
+      await entrar();
+    });
+
+    $('btnSalir').addEventListener('click', async () => {
+      await sb?.auth.signOut().catch(() => {});
+      mostrarIngreso();
+      $('ingUsuario').focus();
+    });
 
     function fechaCarne(iso) {
       if (!iso) return '—';
@@ -1278,11 +1411,31 @@
     // ---------- arranque ----------
     $('buscar').addEventListener('input', pintar);
     (async () => {
-      ajustarCarne();
-      const ok = await revisarEstado();
-      if (ok) await cargar();
-      else $('lista').replaceChildren();
-      ajustarCarne();
+      // Sin la configuración de Supabase o sin la librería, la página no deja entrar (nunca queda abierta).
+      let cfg = null;
+      try {
+        const r = await fetch('/api/config');
+        cfg = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(cfg.error || `Error ${r.status}`);
+      } catch (err) {
+        mostrarIngreso(`No se puede iniciar sesión: ${err.message}`);
+        $('ingBoton').disabled = true;
+        return;
+      }
+      if (!window.supabase?.createClient) {
+        mostrarIngreso('No se pudo cargar el inicio de sesión. Revisa tu conexión y recarga la página.');
+        $('ingBoton').disabled = true;
+        return;
+      }
+      sb = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey, {
+        auth: { persistSession: true, autoRefreshToken: true, storageKey: 'prebelia-admin-sesion' },
+      });
+      const { data } = await sb.auth.getSession();
+      if (data.session) await entrar();
+      else {
+        mostrarIngreso();
+        $('ingUsuario').focus();
+      }
     })();
   })();
   </script>
