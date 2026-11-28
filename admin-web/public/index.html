@@ -106,7 +106,7 @@
     /* La cabecera es parte del 30 %: forma una "L" azul profundo con la columna del carné. */
     .cab {
       height: 66px; display: flex; align-items: center; gap: 16px; padding: 0 24px;
-      background: var(--deep); color: var(--on-deep); position: relative; z-index: 3;
+      background: var(--deep); color: var(--on-deep); position: sticky; top: 0; z-index: 30;
       box-shadow: 0 1px 0 rgba(255, 255, 255, .06), 0 6px 18px rgba(4, 14, 22, .18);
     }
     .cab .logo { height: 26px; color: #FFFFFF; display: block; }
@@ -419,6 +419,8 @@
       .tema button span { display: none; }
       .cuenta-nombre { display: none; }
       .app { display: block; height: auto; }
+      /* La página entera hace scroll: sin esto el body mide 100% y la cabecera fija se suelta. */
+      body { height: auto; min-height: 100%; }
       .escena { padding: 18px 16px 20px; gap: 14px; justify-content: flex-start; }
       .colgante, .piso, .simbolo-fondo { display: none; }
       .carne-movil {

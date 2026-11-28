@@ -81,7 +81,14 @@
     .oculto { display: none !important; }
 
     /* ---------- cabecera ---------- */
-    .cab { height: 66px; display: flex; align-items: center; gap: 12px; padding: 0 28px; }
+    .cab {
+      height: 66px; display: flex; align-items: center; gap: 12px; padding: 0 28px;
+      /* Fija arriba al hacer scroll; el fondo translúcido evita que el contenido se lea por detrás. */
+      position: sticky; top: 0; z-index: 30;
+      background: color-mix(in srgb, var(--ground) 86%, transparent);
+      -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
     .marca { display: block; height: 30px; flex: none; }
     .marca img { height: 100%; width: auto; display: block; }
     .marca .para-claro { display: none; }
