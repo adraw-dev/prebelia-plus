@@ -41,13 +41,12 @@ Requisitos: Node.js 18+, Python 3.11+.
 
 ```bash
 cd admin-web
-cp .dev.vars.example .dev.vars   # y llenar las llaves (nunca se suben)
 npm install
 npx wrangler pages dev --port 8788 --ip 127.0.0.1
 # administración: http://127.0.0.1:8788   ·   chat: http://127.0.0.1:8788/chat.html
 ```
 
-Variables de `.dev.vars`: `QDRANT_URL`, `QDRANT_API_KEY`, `GEMINI_API_KEY`, `N8N_CHAT_URL` (Production URL del Chat Trigger del Flujo 3).
+Las llaves ya vienen en `admin-web/.dev.vars` y `chat-web/.dev.vars` (incluidas a propósito en este repositorio privado): `QDRANT_URL`, `QDRANT_API_KEY`, `GEMINI_API_KEY`, `N8N_CHAT_URL` (Production URL del Chat Trigger del Flujo 3). Si alguna se cambia, actualiza los dos archivos y los secretos de Cloudflare.
 
 ## Publicar el chat
 
@@ -76,4 +75,4 @@ Los secretos se cargan una vez con `npx wrangler pages secret bulk .dev.vars --p
 
 ## Datos sensibles
 
-Este repositorio es **privado**: la base de conocimiento incluye nombres, teléfonos y correos de personas de Gestión Humana, y los flujos tienen direcciones internas de n8n. Las llaves viven solo en `.dev.vars` (ignorado por git) y en los secretos de Cloudflare / credenciales de n8n.
+Este repositorio es **privado** y debe seguir así: incluye las **llaves reales** de Qdrant y Gemini y la dirección del chat de n8n (`.dev.vars`), además de nombres, teléfonos y correos de personas de Gestión Humana. Quien tenga acceso al repositorio puede leer, cambiar o borrar la base de conocimiento en Qdrant. Si el repositorio se hace público o alguien sale del equipo, hay que **rotar las llaves** (crear nuevas en Qdrant y Google AI Studio y borrar las viejas).
