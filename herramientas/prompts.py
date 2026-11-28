@@ -2,6 +2,27 @@
 # Prompt unificado: estructura y reglas de precisión de la propuesta de la otra IA,
 # con las decisiones del usuario (opciones por nómina sin bloquear, glosario de líderes incluido).
 import json, sys
+from pathlib import Path
+
+# Sitio único de PrebelIA (chat, ingreso y trámites). Los enlaces del bot apuntan aquí.
+SITIO = "https://prebelia.pages.dev"
+
+def tramites_en_linea():
+    """Trámites que se pueden solicitar en /tramites (etapa 6 de docs/plan-hibrido.md).
+    Salen del mismo archivo con el que se carga el catálogo en Supabase (supabase/datos-prueba.json),
+    así la lista del bot y la del portal no se separan. Si se agrega un trámite al catálogo, se vuelve a generar."""
+    ruta = Path(__file__).resolve().parent.parent / "supabase" / "datos-prueba.json"
+    tipos = json.loads(ruta.read_text(encoding="utf-8"))["tipos_tramite"]
+    return [t for t in sorted(tipos, key=lambda t: t.get("orden", 100)) if t.get("activo", True)]
+
+def seccion_tramites():
+    lista = "\n".join(f"- {t['nombre']}: {SITIO}/tramites?tipo={t['id']}" for t in tramites_en_linea())
+    return f"""# TRÁMITES EN LÍNEA
+Estos trámites también se pueden solicitar en línea en PrebelIA. La persona entra con su cédula y ve en qué va su solicitud:
+{lista}
+- Cuando pregunten cómo pedir, solicitar o hacer uno de esos trámites, responde primero con la información de la base, como siempre, y al final agrega una línea con el enlace de ese trámite. Por ejemplo, para el certificado laboral: "También puedes solicitarlo en línea aquí: {SITIO}/tramites?tipo=certificado-laboral".
+- Usa solo los enlaces de esta lista, completos y sin cambiarlos. Para cualquier otro trámite no hay solicitud en línea: no ofrezcas ni inventes enlaces.
+- Tú no radicas trámites ni ves su estado. Si preguntan en qué va su solicitud, indica que lo revisen en {SITIO}/tramites."""
 
 def construir(canal):
     web = canal == "web"
@@ -62,6 +83,8 @@ Usa siempre: "Prebel" para la empresa, "Impulso y Mercadeo" para ese grupo, "SMM
 - Da los contactos (nombre, correo, teléfono) que trae la base para ese trámite y ese grupo. No uses el contacto de un grupo para otro.
 - Si la base no tiene contacto para ese grupo y trámite, indica que lo resuelve Stefanny Pulgarín (3104057760) o Michell Román (3147710112).
 - El WhatsApp 3104589490 es el canal de Impulso y Mercadeo. No se lo des a otros grupos salvo que la base lo indique para ellos.
+
+{seccion_tramites()}
 
 # REGLAS DE PRECISIÓN
 1. Replica requisitos, cifras, plazos y condiciones tal cual aparecen. No cambies su significado.

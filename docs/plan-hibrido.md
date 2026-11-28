@@ -221,6 +221,19 @@ Las 10 pruebas pasaron en un PostgreSQL local (PGlite) que imita los roles de Su
 
 **Salida:** el enlace aparece en la respuesta y lleva al tipo correcto.
 
+**Avance al 27 de noviembre de 2026:**
+
+- **Instrucciones del agente:** `herramientas/prompts.py` agrega la sección "TRÁMITES EN LÍNEA" a los dos agentes (web y WhatsApp).
+  - La lista de trámites y sus enlaces (`https://prebelia.pages.dev/tramites?tipo=<id>`) sale de `supabase/datos-prueba.json`, la misma fuente del catálogo de Supabase. Si se agrega un trámite, se vuelve a correr `python -I herramientas/prompts.py flujos`.
+  - El bot responde con la información de la base y al final agrega el enlace. No inventa enlaces para otros trámites, no radica y, si preguntan por el estado, manda a `/tramites`.
+- **Flujos regenerados:** `flujos/flujo2_chatbot_whatsapp.json`, `flujos/flujo3_chatbot_web.json` y los dos `.txt`. Antes se comprobó que los archivos actuales eran idénticos a lo que genera el script, así que no se pisó ningún cambio manual. En los JSON solo cambia el texto del agente. El Flujo 2 de prueba no cambia.
+- **Chat web:** convierte en enlace las direcciones `http(s)://`. Primero separa la dirección del texto y después escapa cada parte; la dirección nunca lleva comillas, `<` ni `>`.
+- **Qdrant no cambia.**
+- **Probado:**
+  - Formato del chat: 10 casos (enlace al final de una frase, entre paréntesis y en una lista; negrita; comillas, HTML y `javascript:`, que no se convierten en enlace ni inyectan nada).
+  - Una respuesta de ejemplo en el navegador: enlace en coral que abre en una pestaña nueva con `noopener`.
+- **Falta (lo hace el dueño en n8n):** pegar `flujos/instrucciones_agente_web.txt` en el Flujo 3 y `flujos/instrucciones_agente_whatsapp.txt` en el Flujo 2 (nodo *Agente Gestión Humana* → *System Message*), publicar y preguntar "¿cómo pido un certificado laboral?".
+
 ### Etapa 7. Pruebas finales y despliegue
 
 - Pruebas de extremo a extremo: login de empleado, crear, gestionar, ver estado; login de gestor; un intruso no entra.

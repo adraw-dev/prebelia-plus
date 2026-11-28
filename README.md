@@ -73,7 +73,7 @@ El proyecto aparte `base-conocimiento-gh` (la administración publicada sola) ya
 
 ## Cambiar las instrucciones del agente
 
-1. Editar `herramientas/prompts.py` (o `datos.py` para la base).
+1. Editar `herramientas/prompts.py` (o `datos.py` para la base). La lista de trámites que el bot enlaza a `/tramites` sale de `supabase/datos-prueba.json`: si cambia el catálogo, vuelve a generar.
 2. `python -I herramientas/prompts.py flujos` → regenera los `.txt` y los JSON de los flujos.
 3. Pegar cada `.txt` en n8n → nodo *Agente Gestión Humana* → *System Message* → guardar y publicar.
 

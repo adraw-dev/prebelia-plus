@@ -92,6 +92,12 @@
         ],
         "createdAt": "2026-11-21T03:06:31.298Z",
         "reason": "Claude: false positive; the stack is Familjen Grotesk, system-ui, sans-serif, declared in DESIGN.md; the detector split the quoted family name"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "grotesk\",system-ui,sans-serif",
+        "createdAt": "2026-11-28T04:34:15.803Z",
+        "reason": "Claude: falso positivo; DESIGN.md declara Familjen Grotesk, el hook leyó mal la lista entre comillas de chat.html (línea que ya existía antes de este cambio)"
       }
     ]
   }
