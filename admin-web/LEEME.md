@@ -1,96 +1,67 @@
-# Base de conocimiento · Gestión Humana (página web)
+# admin-web · páginas y lógica compartida
 
-Página para que Gestión Humana agregue, edite, borre, importe y exporte las preguntas
-que responde el chatbot de WhatsApp. Escribe directamente en Qdrant, en el mismo
-formato que lee el bot de n8n: **un registro por pregunta**, sin duplicados.
+Esta carpeta **ya no se publica sola**. Guarda la fuente de las páginas y la lógica que usa el
+**sitio único** de PrebelIA, que se publica desde `../chat-web` (`https://prebelia.pages.dev`).
+`../chat-web/preparar.mjs` copia estas páginas a `chat-web/public/` en cada despliegue.
 
 ```
-Página (Cloudflare Pages) → función /api (Cloudflare) → Gemini (embeddings) → Qdrant ← Bot n8n
-                                  ↑
-                     valida la sesión de Gestión Humana con Supabase
+                      ┌─ /              chat anónimo (chat.html) ── /api/chat ──▶ n8n · Flujo 3 ──▶ Qdrant
+prebelia.pages.dev ───┼─ /ingresar      un solo ingreso: identifica a la persona (/api/yo) y la manda a lo suyo
+                      ├─ /tramites      empleados ──▶ Supabase (con su token)
+                      ├─ /bandeja       Gestión Humana ──▶ Supabase (con su token)
+                      └─ /conocimiento  Gestión Humana ──▶ /api/preguntas ──▶ Gemini (embeddings) ──▶ Qdrant ◀── bot de n8n
 ```
 
-**Solo entra Gestión Humana.** La página pide cédula y contraseña (cuenta de Supabase Auth) y
-el servidor revisa en cada llamada que la cuenta esté en la tabla `gestores`. Una cuenta de
-empleado inicia sesión en Supabase, pero la administración la rechaza. Las cuentas se crean con
-`../supabase/sembrar.mjs` (ver `../supabase/README.md`).
+## Qué hay aquí
 
-## Estructura
+| Ruta | Qué es | Se publica como |
+|---|---|---|
+| `public/chat.html` | El chat (el mismo asistente de WhatsApp, en la web), con el botón **Ingresar** | `/` |
+| `public/index.html` | Base de conocimiento: agregar, editar, borrar, importar y exportar las preguntas de Qdrant | `/conocimiento` |
+| `public/bandeja.html` | Bandeja de trámites: cada gestor ve los de su responsable y los pasa a revisión, aprueba o rechaza con un mensaje | `/bandeja` |
+| `public/sesion.js` | Sesión única del sitio: ingresar, saber quién es y mandarlo a su página | `/sesion.js` |
+| `public/marca/` | Logos | `/marca/` |
+| `lib/servicio.js` | Qdrant + Gemini + control de duplicados (un registro por pregunta, en el formato que lee n8n) | (lo usan las Functions de `chat-web`) |
+| `lib/sesion.js` | Valida el token de Supabase y dice si es un gestor o un empleado | |
+| `lib/supabase.js`, `lib/tramites.js`, `lib/bandeja.js` | Llamadas a Supabase con el token de la persona (RLS), trámites de los empleados y bandeja de GH | |
 
-| Ruta | Qué es |
-|---|---|
-| `public/index.html` | La página (lo que ve Gestión Humana), con la pantalla de ingreso |
-| `functions/api/...` | La API que corre en Cloudflare (guarda las llaves en secreto) |
-| `functions/api/_middleware.js` | Exige la sesión de Gestión Humana en toda la API, menos `/api/chat`, `/api/temas` y `/api/config` |
-| `lib/servicio.js` | La lógica: Qdrant + Gemini + control de duplicados |
-| `lib/sesion.js` | Valida el token de Supabase y que la cuenta sea de un gestor |
-| `wrangler.toml` | Configuración de Cloudflare |
+Las otras páginas del sitio (`/ingresar`, `/tramites`) están en `../chat-web/paginas/`, y la API en `../chat-web/functions/api/`.
 
-## Publicar en Cloudflare (la primera vez)
+## Quién entra a dónde
 
-Desde esta carpeta (`admin-web`), en una terminal:
+- **Gestión Humana** (tabla `gestores`): `/bandeja` y `/conocimiento`. Al ingresar va a la bandeja.
+- **Empleados** (tabla `empleados`): `/tramites`.
+- Sin sesión, cualquier página privada lleva a `/ingresar` y, después de ingresar, devuelve a donde iba.
+- Si alguien abre una página que no es de su rol, lo lleva a la suya.
+- El servidor lo vuelve a revisar en cada llamada: `/api/preguntas`, `/api/importar`, `/api/estado` y `/api/bandeja` exigen un gestor; `/api/tramites` exige un empleado.
+- Las cuentas se crean con `../supabase/sembrar.mjs` (ver `../supabase/README.md`). En la demo se entra con cédula y contraseña; en producción será el correo corporativo (decisión D1), y el campo ya acepta un correo completo.
+
+## Probar y publicar
+
+Todo se hace desde `../chat-web` (ver el README de la raíz):
 
 ```bash
+cd ../chat-web
 npm install
-npx wrangler login
-npx wrangler pages project create base-conocimiento-gh --production-branch main
-npx wrangler pages secret put QDRANT_URL --project-name base-conocimiento-gh
-npx wrangler pages secret put QDRANT_API_KEY --project-name base-conocimiento-gh
-npx wrangler pages secret put GEMINI_API_KEY --project-name base-conocimiento-gh
-npx wrangler pages secret put SUPABASE_URL --project-name base-conocimiento-gh
-npx wrangler pages secret put SUPABASE_ANON_KEY --project-name base-conocimiento-gh
-npx wrangler pages deploy
+npm run dev      # http://127.0.0.1:8790
+npm run deploy   # publica prebelia.pages.dev
 ```
 
-Sin `SUPABASE_URL` y `SUPABASE_ANON_KEY` la administración queda **cerrada** (responde 503), no abierta.
-La clave `service_role` de Supabase **no** va aquí.
+## Chat web y el Flujo 3 de n8n
 
-- `wrangler login` abre el navegador para entrar a tu cuenta de Cloudflare.
-- Cada `secret put` pide el valor: pégalo y presiona Enter. `QDRANT_URL` va con `:6333` al final.
-- La página queda en `https://base-conocimiento-gh.pages.dev`.
+`chat.html` le pasa cada mensaje a `/api/chat`, que lo reenvía al **Flujo 3** de n8n
+(`../flujos/flujo3_chatbot_web.json`): el mismo agente de WhatsApp (Groq + memoria + Qdrant).
+Al mismo tiempo busca en Qdrant las preguntas más parecidas y las muestra como fuentes.
 
-## Chat web (chat.html) y el Flujo 3 de n8n
-
-La página `chat.html` es el mismo asistente de WhatsApp, pero en la web. La página le pasa
-cada mensaje a la función `/api/chat`, y esta lo reenvía al **Flujo 3** de n8n
-(`../flujos/flujo3_chatbot_web.json`), que es el mismo agente (Groq + memoria + Qdrant).
-Al mismo tiempo busca en Qdrant las preguntas más parecidas y las muestra como fuentes
-(son las gotas que se iluminan).
-
-1. En n8n, importa `flujo3_chatbot_web.json` y conecta las credenciales de Groq, Qdrant y
-   Gemini (las mismas del flujo de WhatsApp).
+1. En n8n, importa `flujo3_chatbot_web.json` y conecta las credenciales de Groq, Qdrant y Gemini.
 2. Publica (activa) el flujo.
-3. Abre el nodo **Mensaje de la página web** y copia la **Production URL** del chat. Termina en
-   `/chat`, por ejemplo `https://stagingn8n.ieb.co/webhook/e7a1b2c3-…/chat`.
-4. Guárdala en Cloudflare como secreto y vuelve a publicar:
+3. Copia la **Production URL** del nodo **Mensaje de la página web** (termina en `/chat`).
+4. Guárdala en Cloudflare como `N8N_CHAT_URL` del proyecto `prebelia`.
 
-```bash
-npx wrangler pages secret put N8N_CHAT_URL --project-name base-conocimiento-gh
-npx wrangler pages deploy
-```
-
-El chat queda en `https://base-conocimiento-gh.pages.dev/chat`. Si no se configura
-`N8N_CHAT_URL`, el chat muestra un aviso en lugar de responder.
-
-## Actualizar la página después de un cambio
-
-```bash
-npx wrangler pages deploy
-```
-
-## Probar en el computador (opcional)
-
-1. Copia `.dev.vars.example` como `.dev.vars` y pon las llaves reales (también `SUPABASE_URL` y `SUPABASE_ANON_KEY`).
-2. `npm install` y `npm run dev`, y abre `http://localhost:8788`.
-3. Entra con una cuenta de Gestión Humana de prueba (ver `../supabase/README.md`).
+Si no se configura `N8N_CHAT_URL`, el chat muestra un aviso en lugar de responder.
 
 ## Importante
 
-- **Login de Gestión Humana con Supabase** (etapa 3 de `../docs/plan-hibrido.md`). En la demo se
-  entra con cédula y contraseña. En producción se usará el correo corporativo (decisión D1): el campo
-  ya acepta un correo completo.
-- El chat (`/api/chat`) y la lista de temas del chat (`/api/temas`, sin respuestas) siguen siendo públicos.
 - El modelo de embeddings (`gemini-embedding-001`) debe ser el mismo que usa el bot en n8n.
-- La colección se configura en `wrangler.toml` (`QDRANT_COLLECTION`).
-- Usa **Exportar Excel** de vez en cuando como copia de seguridad: el plan gratis de
-  Qdrant puede borrar el cluster si pasa semanas sin uso.
+- La colección se configura en `../chat-web/wrangler.toml` (`QDRANT_COLLECTION`).
+- Usa **Exportar Excel** de vez en cuando como copia de seguridad: el plan gratis de Qdrant puede borrar el cluster si pasa semanas sin uso.

@@ -162,6 +162,57 @@ Las 10 pruebas pasaron en un PostgreSQL local (PGlite) que imita los roles de Su
 
 **Salida:** un gestor cambia el estado de un trámite de su responsable y el empleado lo ve. Un gestor de otra área no lo ve.
 
+**Avance al 27 de noviembre de 2026:**
+
+- **Página:** `admin-web/public/bandeja.html` (`/bandeja`), separada de la base de conocimiento.
+  - Comparte la misma sesión: misma clave de almacenamiento y mismo origen.
+  - La base de conocimiento muestra el enlace "Bandeja de trámites" solo con sesión.
+  - Filtros por estado con contadores (por defecto, "Pendientes"), búsqueda por nombre, cédula o radicado, y actualización cada 20 s, que se pausa mientras alguien escribe una nota.
+  - Acciones según el estado: guardar nota; pasar a revisión; aprobar o rechazar. Rechazar exige el motivo antes de llamar a la API.
+- **API**, detrás del middleware de gestor y con el token del gestor (RLS, sin `service_role`):
+  - `GET /api/bandeja`: trámites con el empleado y el historial.
+  - `PATCH /api/bandeja/:id`: solo envía `estado` y `nota_gh`. Si el trámite no es de su responsable, responde 404.
+  - La llamada a Supabase pasó a `admin-web/lib/supabase.js`, compartida con los trámites de la etapa 4.
+- **Probado:**
+  - API con Supabase simulado: 18 casos. Incluyen: Nómina operativa solo ve y atiende lo de `angela-quintero`, la administradora ve todo, un empleado recibe 403, aprobar sin revisión, rechazar sin motivo, un trámite cerrado y campos de más.
+  - Siguen pasando las 36 pruebas de las etapas 3 y 4.
+  - La consulta de la bandeja contra el Supabase real (solo lectura) trae al empleado y el historial.
+  - Sitio local: 401 sin token.
+  - La página con datos simulados en Día, Noche y celular: pasar a revisión, aprobar, rechazar con motivo, la falta de motivo frena la acción, los contadores se actualizan y el HTML de un comentario se muestra como texto.
+- **Probado por el dueño:** con la cuenta `2000000002` (Nómina operativa), `TR-63609F5D` pasó de `enviada` a `revision` y a `aprobada`, con su mensaje. El historial firma cada paso con la cuenta que lo hizo. `TR-DEMO0002` (de `lucia-mejia`) no cambió. La cuenta `1000000001` ve el trámite aprobado.
+
+### Cambio: un solo sitio y un solo ingreso (27 de noviembre de 2026)
+
+**Decisión del dueño:** no tener dos direcciones. El sistema identifica a la persona y la manda a donde debe ir. Esto reemplaza la idea de publicar la administración como un sitio aparte (etapa 3).
+
+- **Un solo proyecto de Cloudflare Pages:** `chat-web`, `prebelia.pages.dev`.
+  - Las Functions de la administración se mudaron a `chat-web/functions/api/`.
+  - `admin-web` quedó como fuente de páginas y `lib/`. Ya no tiene `wrangler.toml` ni `package.json`.
+  - El `/api/preguntas` público de solo lectura de `chat-web` se quitó: el chat usa `/api/temas`.
+- **Rutas:**
+
+  | Ruta | Quién | Qué es |
+  |---|---|---|
+  | `/` | Cualquiera | Chat anónimo, con botón **Ingresar** |
+  | `/ingresar` | Cualquiera | Ingreso único |
+  | `/tramites` | Empleados | Sus trámites |
+  | `/bandeja` | Gestión Humana | Bandeja de trámites |
+  | `/conocimiento` | Gestión Humana | Base de conocimiento (antes la página principal de `admin-web`) |
+
+- **`GET /api/yo`:** valida el token y devuelve `{ rol: 'gestor' | 'empleado', … }`, o 403 si la cuenta no está en ninguna de las dos tablas.
+- **`sesion.js`:** una sola sesión para todo el sitio (`prebelia-sesion`).
+  - Sin sesión, cualquier página privada lleva a `/ingresar?siguiente=…`.
+  - Una página de otro rol lleva a la página de inicio de su rol.
+  - `siguiente` solo acepta páginas exactas del rol, así que no sirve para redirigir a otro sitio.
+  - Al ingresar, Gestión Humana va a `/bandeja` y los empleados a `/tramites`.
+- **`preparar.mjs`** revisa que las páginas públicas (`/` e `/ingresar`) no enlacen a páginas de Gestión Humana.
+- **`/api/config`** entrega Supabase aunque `TRAMITES_ACTIVOS` sea `"false"`, para que Gestión Humana pueda seguir ingresando.
+- **Probado:**
+  - API: 19 casos de `/api/yo` y del enrutamiento del middleware; siguen pasando los de la bandeja (18), los trámites (17) y la etapa 3 (19).
+  - `sesion.js`, en Node con una sesión simulada: 17 casos (cada rol, página equivocada, cuenta sin acceso, `siguiente` malicioso, contraseña mala).
+  - Sitio local: las 6 rutas responden desde una sola dirección; sin sesión, `/tramites`, `/bandeja` y `/conocimiento` llevan a `/ingresar` recordando la página; el chat muestra Ingresar en escritorio y en celular.
+- **Probado por el dueño:** las cuentas `2000000002` (gestor) y `1000000001` (empleada) ingresaron por `/ingresar` en el sitio único, y cada una llegó a su página.
+
 ### Etapa 6. Enlace del bot con los trámites (opcional, decisión)
 
 - El bot responde "¿cómo pido X?" y enlaza a `tramites.html` con el tipo preseleccionado.

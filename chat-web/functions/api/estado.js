@@ -1,4 +1,4 @@
-import { estado, json, errorJson } from '../../lib/servicio.js';
+import { estado, json, errorJson } from '../../../admin-web/lib/servicio.js';
 
 // GET /api/estado → revisa la configuración y la conexión con Qdrant
 export async function onRequestGet({ env }) {

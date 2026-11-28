@@ -138,12 +138,6 @@
     .aviso.ok { background: var(--ok-soft); color: var(--ok); }
     .aviso.info { background: var(--info-soft); color: var(--ink-2); }
 
-    /* ingreso */
-    .ingreso { width: min(420px, 100%); margin: 6vh auto 0; padding: 30px 28px 28px; display: grid; gap: 16px; }
-    .ingreso img { width: 40px; height: 40px; }
-    .ingreso h1 { font-size: 26px; margin: 0; }
-    .ingreso > p { margin: -8px 0 4px; color: var(--ink-2); }
-
     /* catálogo */
     .catalogo { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
     .tipo {
@@ -186,7 +180,6 @@
       .boton-cab span, .tema button span, .cuenta { display: none; }
       .boton-cab { padding: 7px 9px; }
       main { padding: 16px 16px 48px; }
-      .ingreso { margin-top: 2vh; padding: 24px 20px; }
       .acciones .btn { flex: 1; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -203,10 +196,10 @@
   </svg>
 
   <header class="cab">
-    <a class="marca" href="./" aria-label="PrebelIA, ir al chat"><img class="para-oscuro" src="marca/prebelia-logo-light.png" alt=""><img class="para-claro" src="marca/prebelia-logo.png" alt=""></a>
+    <a class="marca" href="/" aria-label="PrebelIA, ir al chat"><img class="para-oscuro" src="marca/prebelia-logo-light.png" alt=""><img class="para-claro" src="marca/prebelia-logo.png" alt=""></a>
     <nav>
       <span class="cuenta oculto" id="cuenta"></span>
-      <a class="boton-cab" href="./"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg><span>Ir al chat</span></a>
+      <a class="boton-cab" href="/"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg><span>Ir al chat</span></a>
       <button class="boton-cab oculto" type="button" id="btnSalir" aria-label="Salir"><svg class="ico" aria-hidden="true"><use href="#i-salir"/></svg><span>Salir</span></button>
       <div class="tema" role="group" aria-label="Tema de la página">
         <button type="button" data-tema="light" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-sol"/></svg><span>Día</span></button>
@@ -216,20 +209,6 @@
   </header>
 
   <main>
-    <!-- Sin sesión solo se ve esto. -->
-    <form class="tarjeta ingreso oculto" id="ingreso" novalidate aria-labelledby="ingresoTitulo">
-      <img src="marca/prebelia-simbolo.svg" alt="">
-      <h1 id="ingresoTitulo">Tus trámites de Gestión Humana</h1>
-      <p>Ingresa para solicitar un trámite y ver en qué va.</p>
-      <label>Cédula
-        <input id="ingUsuario" inputmode="numeric" autocomplete="username" required>
-      </label>
-      <label>Contraseña
-        <input id="ingClave" type="password" autocomplete="current-password" required>
-      </label>
-      <p class="aviso error oculto" id="ingError" role="alert"></p>
-      <button class="btn principal" type="submit" id="ingBoton">Ingresar</button>
-    </form>
 
     <p class="aviso info oculto" id="noDisponible" role="status"></p>
 
@@ -266,15 +245,13 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.min.js"
           integrity="sha384-UagCvVPT5XXA0Hx+nJYUAGBFseHT9zBgpJMSebsAxl9lciTwbT+39j5VfRjdP5Tp" crossorigin="anonymous"></script>
+  <script src="sesion.js"></script>
   <script>
   (() => {
     const $ = (id) => document.getElementById(id);
     const raiz = document.documentElement;
-    // Correo de las cuentas de la demo (decisión D1): <cédula>@prebelia.demo. Si escriben un correo, se usa tal cual.
-    const DOMINIO_DEMO = 'prebelia.demo';
     const REFRESCO_MS = 20000;
     const ESTADOS = { enviada: 'Enviada', revision: 'En revisión', aprobada: 'Aprobada', rechazada: 'Rechazada' };
-    let sb = null;
     let tipos = [];
     let elegido = null;
     let temporizador = null;
@@ -306,65 +283,34 @@
     document.querySelectorAll('.tema button').forEach((b) => b.addEventListener('click', () => aplicarTema(b.dataset.tema)));
     aplicarTema(raiz.dataset.theme);
 
-    // ---------- sesión ----------
-    async function api(ruta, opciones = {}) {
-      const { data } = await sb.auth.getSession();
-      const t = data.session?.access_token;
-      const res = await fetch(ruta, {
-        ...opciones,
-        headers: { 'content-type': 'application/json', ...(t ? { authorization: `Bearer ${t}` } : {}) },
-      });
-      const cuerpo = await res.json().catch(() => ({}));
-      if (res.status === 401) mostrarIngreso(cuerpo.error || 'Tu sesión venció. Vuelve a iniciar sesión.');
-      if (!res.ok) {
-        const e = new Error(cuerpo.error || `Error ${res.status}`);
-        e.status = res.status;
-        throw e;
-      }
-      return cuerpo;
-    }
+    // ---------- sesión (compartida en todo el sitio: sesion.js) ----------
+    const S = window.PrebeliaSesion;
+    const api = (ruta, opciones) => S.api(ruta, opciones);
 
     function detenerRefresco() {
       clearInterval(temporizador);
       temporizador = null;
     }
 
-    function mostrarIngreso(mensaje = '') {
-      detenerRefresco();
-      $('app').classList.add('oculto');
-      $('cuenta').classList.add('oculto');
-      $('btnSalir').classList.add('oculto');
-      $('lista').replaceChildren();
-      $('catalogo').replaceChildren();
-      $('ingreso').classList.remove('oculto');
-      aviso('ingError', mensaje);
-      $('ingBoton').disabled = false;
-      $('ingBoton').textContent = 'Ingresar';
-    }
-
     function noDisponible(mensaje) {
-      $('ingreso').classList.add('oculto');
+      detenerRefresco();
       $('app').classList.add('oculto');
       aviso('noDisponible', mensaje);
     }
 
-    async function entrar() {
+    async function cargar(quien) {
       let datos;
       try {
         datos = await api('/api/tramites');
       } catch (err) {
-        await sb.auth.signOut().catch(() => {});
-        if (err.status === 503) return noDisponible(err.message);
-        mostrarIngreso(err.message);
+        if (err.status !== 401) noDisponible(err.message);
         return;
       }
-      $('ingreso').classList.add('oculto');
       $('app').classList.remove('oculto');
-      $('cuenta').textContent = datos.empleado.nombre;
+      $('cuenta').textContent = quien.nombre;
       $('cuenta').classList.remove('oculto');
       $('btnSalir').classList.remove('oculto');
-      $('saludo').textContent = `Hola, ${datos.empleado.nombre.split(' ')[0]}`;
-      $('ingClave').value = '';
+      $('saludo').textContent = `Hola, ${quien.nombre.split(' ')[0]}`;
       pintarTramites(datos.tramites);
       try {
         tipos = (await api('/api/tramites/tipos')).tipos;
@@ -373,7 +319,7 @@
         $('catalogo').replaceChildren(el('p', { class: 'aviso error' }, `No se pudo cargar el catálogo: ${err.message}`));
       }
       if (tipos.length) pintarCatalogo();
-      // Enlace directo a un trámite (por ejemplo, desde una respuesta del chat): tramites?tipo=certificado-laboral
+      // Enlace directo a un trámite (por ejemplo, desde una respuesta del chat): /tramites?tipo=certificado-laboral
       const pedido = new URLSearchParams(location.search).get('tipo');
       if (pedido && tipos.some((t) => t.id === pedido)) elegir(pedido);
       detenerRefresco();
@@ -384,40 +330,14 @@
       try {
         pintarTramites((await api('/api/tramites')).tramites);
       } catch {
-        /* sin red: se queda con la última lista; si la sesión venció, api() ya mostró el ingreso */
+        /* sin red: se queda con la última lista; si la sesión venció, sesion.js ya mandó a /ingresar */
       }
     }
     document.addEventListener('visibilitychange', () => { if (!document.hidden && temporizador) recargar(); });
 
-    $('ingreso').addEventListener('submit', async (ev) => {
-      ev.preventDefault();
-      const usuario = $('ingUsuario').value.trim();
-      const clave = $('ingClave').value;
-      if (!usuario || !clave) return aviso('ingError', 'Escribe tu cédula y tu contraseña.');
-      const correo = usuario.includes('@') ? usuario : `${usuario.replace(/\D/g, '')}@${DOMINIO_DEMO}`;
-      $('ingBoton').disabled = true;
-      $('ingBoton').textContent = 'Ingresando…';
-      aviso('ingError', '');
-      try {
-        const { error } = await sb.auth.signInWithPassword({ email: correo, password: clave });
-        if (error) {
-          mostrarIngreso(error.status === 400 ? 'Cédula o contraseña incorrecta.' : 'No se pudo iniciar sesión. Revisa tu conexión e intenta de nuevo.');
-          $('ingClave').select();
-          return;
-        }
-      } catch {
-        mostrarIngreso('No se pudo iniciar sesión. Revisa tu conexión e intenta de nuevo.');
-        return;
-      }
-      await entrar();
-    });
-
-    $('btnSalir').addEventListener('click', async () => {
-      await sb.auth.signOut().catch(() => {});
-      cerrarSolicitud();
-      aviso('solListo', '');
-      mostrarIngreso();
-      $('ingUsuario').focus();
+    $('btnSalir').addEventListener('click', () => {
+      detenerRefresco();
+      S.salir();
     });
 
     // ---------- catálogo y solicitud ----------
@@ -495,28 +415,15 @@
 
     // ---------- arranque ----------
     (async () => {
-      let cfg;
       try {
-        const r = await fetch('/api/config');
-        cfg = await r.json().catch(() => ({}));
-        if (!r.ok) throw new Error(cfg.error || `Error ${r.status}`);
+        const { cfg } = await S.iniciar();
+        const quien = await S.exigir('empleado'); // sin sesión → /ingresar; si es de Gestión Humana → /bandeja
+        if (!cfg.tramitesActivos) {
+          return noDisponible('Los trámites no están disponibles por ahora. Si es urgente, escríbele a Gestión Humana. Puedes seguir usando el chat.');
+        }
+        await cargar(quien);
       } catch (err) {
-        return noDisponible(`Los trámites no están disponibles por ahora (${err.message}).`);
-      }
-      if (!cfg.tramitesActivos) {
-        return noDisponible('Los trámites no están disponibles por ahora. Si es urgente, escríbele a Gestión Humana. Puedes seguir usando el chat.');
-      }
-      if (!window.supabase?.createClient) {
-        return noDisponible('No se pudo cargar el inicio de sesión. Revisa tu conexión y recarga la página.');
-      }
-      sb = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey, {
-        auth: { persistSession: true, autoRefreshToken: true, storageKey: 'prebelia-tramites-sesion' },
-      });
-      const { data } = await sb.auth.getSession();
-      if (data.session) await entrar();
-      else {
-        mostrarIngreso();
-        $('ingUsuario').focus();
+        noDisponible(`No se pudieron abrir tus trámites: ${err.message}`);
       }
     })();
   })();

@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PrebelIA · Bandeja de trámites · Prebel</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="marca/prebelia-simbolo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <script>
+    // Mismo tema que la base de conocimiento, antes de pintar para que no parpadee.
+    (() => {
+      let t = null;
+      try { t = localStorage.getItem('gh-tema'); } catch {}
+      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <style>
+    /* Misma colorimetría de la administración: 60 % fondo · 30 % azul profundo Prebel · 10 % coral */
+    :root, :root[data-theme="light"] {
+      --ground: #D3DFE8;
+      --panel: #FFFFFF;
+      --panel-2: #EEF3F7;
+      --line: #C6D4DE;
+      --line-strong: #9FB4C3;
+      --ink: #0F1E28;
+      --ink-2: #2B4355;
+      --ink-3: #46607A;
+      --brand: #40637D;
+      --brand-soft: #D3E1EB;
+      --deep: #1F3445;
+      --on-deep: #F2F7FA;
+      --on-deep-2: #C3D5E2;
+      --coral: #F0907E;
+      --coral-hover: #EC7A64;
+      --on-coral: #3A170F;
+      --ok: #24745B;
+      --ok-soft: #D9EFE6;
+      --warn: #7A5200;
+      --warn-soft: #F6EBD3;
+      --danger: #B3261E;
+      --danger-soft: #FBE4E1;
+      --shadow-1: 0 1px 2px rgba(15, 30, 40, .08), 0 10px 26px rgba(15, 30, 40, .09);
+      color-scheme: light;
+    }
+    :root[data-theme="dark"] {
+      --ground: #07121A;
+      --panel: #0F2130;
+      --panel-2: #142B3C;
+      --line: #1C3647;
+      --line-strong: #2C5068;
+      --ink: #EAF2F7;
+      --ink-2: #C3D5E1;
+      --ink-3: #97B1C2;
+      --brand: #84B6D6;
+      --brand-soft: #16354A;
+      --deep: #123048;
+      --on-deep: #F2F7FA;
+      --on-deep-2: #B9CFDF;
+      --coral: #F2957F;
+      --coral-hover: #F6A994;
+      --on-coral: #2B120C;
+      --ok: #6CC9A6;
+      --ok-soft: #12352A;
+      --warn: #F0C46A;
+      --warn-soft: #3A2E12;
+      --danger: #F68B80;
+      --danger-soft: #3A1B19;
+      --shadow-1: 0 1px 2px rgba(0, 0, 0, .4), 0 12px 28px rgba(0, 0, 0, .3);
+      color-scheme: dark;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; background: var(--ground); color: var(--ink);
+      font: 15px/1.5 "Familjen Grotesk", system-ui, sans-serif; font-feature-settings: "tnum" 1;
+      -webkit-font-smoothing: antialiased; caret-color: var(--brand);
+    }
+    ::selection { background: var(--coral); color: var(--on-coral); }
+    :focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; border-radius: 6px; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 500; }
+    .ico { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .oculto { display: none !important; }
+
+    /* ---------- cabecera (azul profundo, como la base de conocimiento) ---------- */
+    .cab {
+      height: 66px; display: flex; align-items: center; gap: 16px; padding: 0 24px;
+      background: var(--deep); color: var(--on-deep); box-shadow: 0 6px 18px rgba(4, 14, 22, .18);
+    }
+    .marca { display: block; height: 30px; flex: none; }
+    .marca img { height: 100%; width: auto; display: block; }
+    .cab .div { width: 1px; height: 30px; background: rgba(255, 255, 255, .22); }
+    .cab .sub { font-size: 14px; font-weight: 600; color: var(--on-deep-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cab nav { margin-left: auto; display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .enlace-cab {
+      display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; text-decoration: none;
+      color: var(--on-deep); font-size: 14px; font-weight: 600; padding: 7px 14px; border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, .28); transition: background-color .2s ease, border-color .2s ease;
+    }
+    .enlace-cab:hover { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .5); }
+    .enlace-cab .ico { width: 17px; height: 17px; }
+    .tema { display: inline-flex; padding: 3px; gap: 2px; border-radius: 999px; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .16); flex: none; }
+    .tema button {
+      border: 0; background: transparent; color: var(--on-deep-2); font: inherit; font-size: 13px; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; cursor: pointer;
+    }
+    .tema button .ico { width: 15px; height: 15px; }
+    .tema button[aria-pressed="true"] { background: var(--on-deep); color: var(--deep); }
+    .cuenta { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; white-space: nowrap; min-width: 0; }
+    .cuenta-nombre { font-weight: 600; overflow: hidden; text-overflow: ellipsis; max-width: 180px; }
+    .salir {
+      font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; color: var(--on-deep); background: transparent;
+      border: 1px solid rgba(255, 255, 255, .28); border-radius: 999px; padding: 6px 12px;
+    }
+    .salir:hover { background: rgba(255, 255, 255, .1); }
+
+    /* ---------- formularios y botones ---------- */
+    label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; color: var(--ink); }
+    input, textarea {
+      font: inherit; font-weight: 400; color: var(--ink); background: var(--panel); width: 100%;
+      border: 1px solid var(--line-strong); border-radius: 12px; padding: 10px 14px; transition: border-color .2s ease, box-shadow .2s ease;
+    }
+    input::placeholder, textarea::placeholder { color: var(--ink-3); }
+    input:focus, textarea:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); }
+    textarea { resize: vertical; min-height: 76px; line-height: 1.5; }
+    .btn {
+      font: inherit; font-weight: 600; font-size: 14px; cursor: pointer; white-space: nowrap; height: 42px; padding: 0 16px;
+      border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border: 1px solid var(--line-strong); background: var(--panel); color: var(--ink-2);
+      transition: border-color .2s ease, color .2s ease, background-color .2s ease;
+    }
+    .btn:hover:not(:disabled) { border-color: var(--brand); color: var(--ink); }
+    .btn:disabled { opacity: .5; cursor: not-allowed; }
+    .btn.principal { background: var(--coral); border-color: var(--coral); color: var(--on-coral); }
+    .btn.principal:hover:not(:disabled) { background: var(--coral-hover); border-color: var(--coral-hover); color: var(--on-coral); }
+    .btn.peligro { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 50%, transparent); background: transparent; }
+    .btn.peligro:hover:not(:disabled) { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+    .aviso { margin: 0; border-radius: 10px; padding: 10px 12px; font-size: 14px; }
+    .aviso.error { background: var(--danger-soft); color: var(--danger); }
+    .aviso.ok { background: var(--ok-soft); color: var(--ok); }
+
+    /* ---------- bandeja ---------- */
+    main { max-width: 1040px; margin: 0 auto; padding: 28px 24px 64px; }
+    .titulo h1 { margin: 0; font-size: 30px; line-height: 1.15; letter-spacing: -.01em; }
+    .titulo p { margin: 4px 0 0; color: var(--ink-2); }
+    .barra { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 22px 0 14px; }
+    .filtros { display: flex; gap: 6px; flex-wrap: wrap; }
+    .filtro {
+      font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; color: var(--ink-2); background: var(--panel);
+      border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; display: inline-flex; gap: 6px; align-items: center;
+    }
+    .filtro:hover { border-color: var(--brand); color: var(--ink); }
+    .filtro .n { font-family: "JetBrains Mono", monospace; font-size: 11.5px; color: var(--ink-3); }
+    .filtro[aria-pressed="true"] { background: var(--deep); border-color: var(--deep); color: var(--on-deep); }
+    .filtro[aria-pressed="true"] .n { color: var(--coral); }
+    .barra .buscar { flex: 1; min-width: 200px; }
+    .barra .buscar input { height: 40px; }
+    .barra .btn { height: 40px; }
+    .actualizado { font-size: 12.5px; color: var(--ink-3); margin: 0 0 12px; }
+
+    .lista { display: grid; gap: 12px; }
+    .vacio { background: var(--panel); border-radius: 16px; padding: 28px; text-align: center; color: var(--ink-3); }
+    .tramite { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; display: grid; gap: 12px; box-shadow: var(--shadow-1); }
+    .tramite-cab { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .tramite-cab strong { font-size: 17px; margin-right: auto; }
+    .radicado { font-size: 12px; color: var(--ink-3); }
+    .estado { font-size: 12.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--warn-soft); color: var(--warn); }
+    .estado.revision { background: var(--brand-soft); color: var(--brand); }
+    .estado.aprobada { background: var(--ok-soft); color: var(--ok); }
+    .estado.rechazada { background: var(--danger-soft); color: var(--danger); }
+    .persona { margin: 0; font-size: 14px; color: var(--ink-2); }
+    .persona b { color: var(--ink); }
+    .comentario { margin: 0; font-size: 14.5px; padding: 10px 12px; border-radius: 10px; background: var(--panel-2); white-space: pre-wrap; overflow-wrap: anywhere; }
+    .comentario small { display: block; font-size: 12px; color: var(--ink-3); font-weight: 600; }
+    .pasos { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px 18px; flex-wrap: wrap; font-size: 13px; color: var(--ink-3); }
+    .pasos li { display: inline-flex; align-items: center; gap: 6px; }
+    .pasos li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--line-strong); }
+    .pasos li:last-child { color: var(--ink); }
+    .pasos li:last-child::before { background: var(--coral); }
+    .atender { display: grid; gap: 10px; border-top: 1px solid var(--line); padding-top: 12px; }
+    .acciones { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+
+    @media (max-width: 760px) {
+      .cab { padding: 0 14px; gap: 10px; }
+      .cab .div, .cab .sub, .enlace-cab span, .tema button span, .cuenta-nombre { display: none; }
+      .enlace-cab { padding: 7px 9px; }
+      main { padding: 20px 16px 48px; }
+      .titulo h1 { font-size: 25px; }
+      .filtros { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px; padding: 0 16px 4px; scrollbar-width: none; }
+      .filtros::-webkit-scrollbar { display: none; }
+      .filtro { flex: none; }
+      .tramite { padding: 16px; }
+      .acciones .btn { flex: 1 1 auto; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-base" viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4Z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></symbol>
+    <symbol id="i-recargar" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></symbol>
+    <symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2m0 15v2M4.6 4.6 6 6m12 12 1.4 1.4M2.5 12h2m15 0h2M4.6 19.4 6 18M18 6l1.4-1.4"/></symbol>
+    <symbol id="i-luna" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol>
+  </svg>
+
+  <header class="cab">
+    <span class="marca" role="img" aria-label="PrebelIA"><img src="marca/prebelia-logo-light.png" alt=""></span>
+    <span class="div" aria-hidden="true"></span>
+    <span class="sub">Bandeja de trámites · Gestión Humana</span>
+    <nav>
+      <a class="enlace-cab" href="/conocimiento"><svg class="ico" aria-hidden="true"><use href="#i-base"/></svg><span>Base de conocimiento</span></a>
+      <div class="tema" role="group" aria-label="Tema de la página">
+        <button type="button" data-tema="light" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-sol"/></svg><span>Día</span></button>
+        <button type="button" data-tema="dark" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-luna"/></svg><span>Noche</span></button>
+      </div>
+      <div class="cuenta oculto" id="cuenta"><span class="cuenta-nombre" id="cuentaNombre"></span><button type="button" class="salir" id="btnSalir">Salir</button></div>
+    </nav>
+  </header>
+
+  <main class="oculto" id="app">
+    <div class="titulo">
+      <h1>Bandeja de trámites</h1>
+      <p id="alcance"></p>
+    </div>
+    <div class="barra">
+      <div class="filtros" id="filtros" role="group" aria-label="Filtrar por estado"></div>
+      <div class="buscar">
+        <input id="buscar" type="search" placeholder="Buscar por nombre, cédula o radicado…" aria-label="Buscar por nombre, cédula o radicado" autocomplete="off">
+      </div>
+      <button class="btn" type="button" id="btnRecargar"><svg class="ico" aria-hidden="true"><use href="#i-recargar"/></svg>Actualizar</button>
+    </div>
+    <p class="actualizado" id="actualizado"></p>
+    <p class="aviso ok oculto" id="avisoGlobal" role="status" style="margin-bottom:12px"></p>
+    <div class="lista" id="lista"></div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.min.js"
+          integrity="sha384-UagCvVPT5XXA0Hx+nJYUAGBFseHT9zBgpJMSebsAxl9lciTwbT+39j5VfRjdP5Tp" crossorigin="anonymous"></script>
+  <script src="sesion.js"></script>
+  <script>
+  (() => {
+    const $ = (id) => document.getElementById(id);
+    const raiz = document.documentElement;
+    const REFRESCO_MS = 20000;
+    const ESTADOS = { enviada: 'Enviada', revision: 'En revisión', aprobada: 'Aprobada', rechazada: 'Rechazada' };
+    const QUEDO = { enviada: 'enviado', revision: 'en revisión', aprobada: 'aprobado', rechazada: 'rechazado' }; // "el trámite quedó …"
+    const NOMINAS = { administrativo: 'Administrativo', operativo: 'Operativo', impulso: 'Impulso y mercadeo', practicante: 'Practicante' };
+    const SEDES = { productora: 'Productora', comercial: 'Comercial', rionegro: 'Rionegro', fuera_sede: 'Fuera de sede' };
+    const FILTROS = [
+      ['pendientes', 'Pendientes', (t) => t.estado === 'enviada' || t.estado === 'revision'],
+      ['enviada', 'Enviadas', (t) => t.estado === 'enviada'],
+      ['revision', 'En revisión', (t) => t.estado === 'revision'],
+      ['aprobada', 'Aprobadas', (t) => t.estado === 'aprobada'],
+      ['rechazada', 'Rechazadas', (t) => t.estado === 'rechazada'],
+      ['todas', 'Todas', () => true],
+    ];
+    let gestor = null;
+    let tramites = [];
+    let filtro = 'pendientes';
+    let temporizador = null;
+
+    // Todo se arma con textContent: comentarios y notas nunca se interpretan como HTML.
+    function el(tag, props = {}, ...hijos) {
+      const n = document.createElement(tag);
+      for (const [k, v] of Object.entries(props)) {
+        if (v == null || v === false) continue;
+        if (k === 'class') n.className = v;
+        else if (k.startsWith('on')) n.addEventListener(k.slice(2), v);
+        else n.setAttribute(k, v === true ? '' : v);
+      }
+      for (const h of hijos.flat()) if (h != null && h !== false) n.append(h);
+      return n;
+    }
+    const fecha = (iso) => new Date(iso).toLocaleString('es-CO', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false });
+    const clave = (t) => String(t ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+    function aviso(nodo, tipo, texto) {
+      nodo.className = `aviso ${tipo}`;
+      nodo.textContent = texto || '';
+      nodo.classList.toggle('oculto', !texto);
+    }
+
+    // ---------- tema ----------
+    function aplicarTema(t) {
+      raiz.dataset.theme = t;
+      document.querySelectorAll('.tema button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tema === t)));
+      try { localStorage.setItem('gh-tema', t); } catch {}
+    }
+    document.querySelectorAll('.tema button').forEach((b) => b.addEventListener('click', () => aplicarTema(b.dataset.tema)));
+    aplicarTema(raiz.dataset.theme);
+
+    // ---------- sesión (compartida en todo el sitio: sesion.js) ----------
+    const S = window.PrebeliaSesion;
+    const api = (ruta, opciones) => S.api(ruta, opciones);
+
+    function errorCarga(mensaje) {
+      $('app').classList.remove('oculto');
+      $('lista').replaceChildren(el('p', { class: 'aviso error' }, mensaje));
+    }
+
+    async function cargar(quien) {
+      gestor = quien;
+      try {
+        tramites = (await api('/api/bandeja')).tramites;
+      } catch (err) {
+        if (err.status !== 401) errorCarga(`No se pudo cargar la bandeja: ${err.message}`);
+        return;
+      }
+      $('app').classList.remove('oculto');
+      $('cuentaNombre').textContent = gestor.nombre;
+      $('cuenta').title = `${gestor.nombre} · ${gestor.cargo}`;
+      $('cuenta').classList.remove('oculto');
+      $('alcance').textContent = gestor.admin
+        ? 'Como administradora ves todos los trámites, también los que no tienen responsable.'
+        : `Ves los trámites que le corresponden a ${gestor.nombre}.`;
+      pintar();
+      clearInterval(temporizador);
+      temporizador = setInterval(() => { if (!document.hidden && !editando()) recargar(); }, REFRESCO_MS);
+    }
+
+    // No se recarga mientras alguien escribe una nota: se perdería lo escrito.
+    const editando = () => [...document.querySelectorAll('.atender textarea')].some((t) => t === document.activeElement || t.value !== t.defaultValue);
+
+    async function recargar() {
+      try {
+        tramites = (await api('/api/bandeja')).tramites;
+        pintar();
+      } catch {
+        /* sin red: se queda con la última lista; si la sesión venció, sesion.js ya mandó a /ingresar */
+      }
+    }
+
+    $('btnSalir').addEventListener('click', () => {
+      clearInterval(temporizador);
+      S.salir();
+    });
+    $('btnRecargar').addEventListener('click', recargar);
+    $('buscar').addEventListener('input', pintar);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && temporizador && !editando()) recargar(); });
+
+    // ---------- pintar ----------
+    function pintar() {
+      $('filtros').replaceChildren(...FILTROS.map(([id, nombre, cumple]) =>
+        el('button', { type: 'button', class: 'filtro', 'aria-pressed': String(filtro === id), onclick: () => { filtro = id; pintar(); } },
+          nombre, el('span', { class: 'n' }, String(tramites.filter(cumple).length)))));
+      const q = clave($('buscar').value.trim());
+      const cumple = FILTROS.find(([id]) => id === filtro)[2];
+      aviso($('avisoGlobal'), 'ok', ''); // el aviso de la última acción se borra al volver a pintar
+      const visibles = tramites.filter(cumple).filter((t) => !q || clave(`${t.empleado?.nombre} ${t.cedula} ${t.id} ${t.titulo}`).includes(q));
+      $('actualizado').textContent = `Se actualiza sola cada 20 segundos · última vez ${new Date().toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit', hour12: false })}`;
+      if (!visibles.length) {
+        $('lista').replaceChildren(el('div', { class: 'vacio' }, tramites.length ? 'No hay trámites con este filtro.' : 'No tienes trámites por atender.'));
+        return;
+      }
+      $('lista').replaceChildren(...visibles.map(tarjeta));
+    }
+
+    function tarjeta(t) {
+      const e = t.empleado || {};
+      const nota = el('textarea', { maxlength: '2000', 'aria-label': `Mensaje para ${e.nombre || 'el empleado'}`, placeholder: 'Mensaje para el empleado (lo verá en su seguimiento)' });
+      nota.value = t.nota_gh || '';
+      nota.defaultValue = t.nota_gh || '';
+      const error = el('p', { class: 'aviso error oculto', role: 'alert' });
+      const botones = [];
+      const accion = (texto, clase, cambios) => {
+        const b = el('button', { type: 'button', class: `btn ${clase}` }, texto);
+        b.addEventListener('click', () => atender(t, cambios(), nota, error, b));
+        botones.push(b);
+      };
+      accion('Guardar nota', '', () => ({ nota_gh: nota.value }));
+      if (t.estado === 'enviada') accion('Pasar a revisión', 'principal', () => ({ estado: 'revision', nota_gh: nota.value }));
+      if (t.estado === 'revision') {
+        accion('Rechazar', 'peligro', () => ({ estado: 'rechazada', nota_gh: nota.value }));
+        accion('Aprobar', 'principal', () => ({ estado: 'aprobada', nota_gh: nota.value }));
+      }
+      const pasos = t.tramite_eventos?.length ? t.tramite_eventos : [{ estado: t.estado, creado: t.creada }];
+      return el('article', { class: 'tramite', 'data-id': t.id },
+        el('div', { class: 'tramite-cab' },
+          el('strong', {}, t.titulo),
+          el('span', { class: 'radicado mono' }, t.id),
+          el('span', { class: `estado ${t.estado}` }, ESTADOS[t.estado] || t.estado)),
+        el('p', { class: 'persona' },
+          el('b', {}, e.nombre || 'Empleado'), ` · ${[e.cargo, NOMINAS[e.nomina], SEDES[e.sede]].filter(Boolean).join(' · ')} · cédula ${t.cedula}`,
+          gestor?.admin ? ` · responsable: ${t.responsable || 'sin asignar'}` : ''),
+        t.comentario ? el('p', { class: 'comentario' }, el('small', {}, 'Comentario del empleado'), t.comentario) : null,
+        el('ol', { class: 'pasos', 'aria-label': 'Historial' }, pasos.map((p) => el('li', {}, `${ESTADOS[p.estado] || p.estado} · ${fecha(p.creado)}`))),
+        el('div', { class: 'atender' }, nota, error, el('div', { class: 'acciones' }, botones)));
+    }
+
+    async function atender(t, cambios, nota, error, boton) {
+      if (cambios.estado === 'rechazada' && !nota.value.trim()) {
+        aviso(error, 'error', 'Para rechazar escribe el motivo en el mensaje: el empleado lo verá.');
+        nota.focus();
+        return;
+      }
+      const tarjetaNodo = boton.closest('.tramite');
+      tarjetaNodo.querySelectorAll('button').forEach((b) => (b.disabled = true));
+      aviso(error, 'error', '');
+      try {
+        const { tramite } = await api(`/api/bandeja/${encodeURIComponent(t.id)}`, { method: 'PATCH', body: JSON.stringify(cambios) });
+        tramites = tramites.map((x) => (x.id === tramite.id ? tramite : x));
+        pintar();
+        const nueva = document.querySelector(`.tramite[data-id="${tramite.id}"]`);
+        const listo = cambios.estado ? `Listo: el trámite quedó ${QUEDO[tramite.estado]}.` : 'Listo: guardamos el mensaje.';
+        if (nueva) aviso(nueva.querySelector('.aviso'), 'ok', listo);
+        else aviso($('avisoGlobal'), 'ok', `${tramite.id}: ${listo} Ya no aparece con este filtro.`);
+      } catch (err) {
+        aviso(error, 'error', err.message);
+        tarjetaNodo.querySelectorAll('button').forEach((b) => (b.disabled = false));
+      }
+    }
+
+    // ---------- arranque ----------
+    (async () => {
+      try {
+        const quien = await S.exigir('gestor'); // sin sesión → /ingresar; si es empleado → /tramites
+        await cargar(quien);
+      } catch (err) {
+        $('app').classList.remove('oculto');
+        errorCarga(`No se pudo abrir la bandeja: ${err.message}`);
+      }
+    })();
+  })();
+  </script>
+</body>
+</html>

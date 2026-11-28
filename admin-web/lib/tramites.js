@@ -4,6 +4,7 @@
 
 import { HttpError } from './servicio.js';
 import { configSupabase } from './sesion.js';
+import { llamar, leer, tokenDe } from './supabase.js';
 
 const MAX_COMENTARIO = 2000;
 const TIPO_VALIDO = /^[a-z0-9]+(-[a-z0-9]+)*$/;
@@ -11,34 +12,6 @@ const TIPO_VALIDO = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 /** Los trámites se apagan con TRAMITES_ACTIVOS (sin tocar el chat). Solo "true" los enciende. */
 export function tramitesActivos(env) {
   return String(env.TRAMITES_ACTIVOS ?? '').trim().toLowerCase() === 'true';
-}
-
-async function llamar(s, ruta, init = {}) {
-  try {
-    return await fetch(`${s.cfg.url}${ruta}`, {
-      ...init,
-      headers: {
-        apikey: s.cfg.anon,
-        authorization: `Bearer ${s.token}`,
-        'content-type': 'application/json',
-        ...(init.headers || {}),
-      },
-      signal: AbortSignal.timeout(10000),
-    });
-  } catch {
-    throw new HttpError(502, 'No se pudo conectar con el sistema de trámites. Intenta de nuevo en un momento.');
-  }
-}
-
-async function leer(res, contexto) {
-  const data = await res.json().catch(() => null);
-  if (res.ok) return data;
-  if (res.status === 401) throw new HttpError(401, 'Tu sesión venció. Vuelve a iniciar sesión.');
-  const codigo = data?.code;
-  if (codigo === '42501') throw new HttpError(403, 'No tienes permiso para hacer eso.');
-  if (codigo === '23503') throw new HttpError(400, 'Ese trámite no existe.');
-  if (codigo === '23514' && data?.message && !/^new row/i.test(data.message)) throw new HttpError(400, data.message);
-  throw new HttpError(502, `${contexto} (Supabase respondió ${res.status}).`);
 }
 
 /**
@@ -50,9 +23,9 @@ export async function exigirEmpleado(env, request) {
     throw new HttpError(503, 'Los trámites no están disponibles por ahora. Si es urgente, escríbele a Gestión Humana.');
   }
   const cfg = configSupabase(env);
-  const m = /^Bearer\s+(\S+)$/i.exec(request.headers.get('authorization') || '');
-  if (!m) throw new HttpError(401, 'Inicia sesión para ver tus trámites.');
-  const s = { cfg, token: m[1], empleado: null };
+  const token = tokenDe(request);
+  if (!token) throw new HttpError(401, 'Inicia sesión para ver tus trámites.');
+  const s = { cfg, token, empleado: null };
 
   const u = await llamar(s, '/auth/v1/user');
   if (u.status === 401 || u.status === 403) throw new HttpError(401, 'Tu sesión venció. Vuelve a iniciar sesión.');

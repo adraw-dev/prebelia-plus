@@ -1,4 +1,4 @@
-import { importar, json, errorJson, leerJson } from '../../lib/servicio.js';
+import { importar, json, errorJson, leerJson } from '../../../admin-web/lib/servicio.js';
 
 // POST /api/importar  body: { filas: [{ pregunta, respuesta, categoria, fila }] }
 export async function onRequestPost({ request, env }) {

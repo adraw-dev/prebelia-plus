@@ -1,17 +1,31 @@
-// Arma public/ para publicar: el chat de admin-web como página de inicio (así hay una sola versión de chat.html)
-// y la página de trámites de los empleados (paginas/tramites.html). public/ se borra y se vuelve a crear cada vez.
+// Arma public/ del sitio único de PrebelIA (prebelia.pages.dev). public/ se borra y se vuelve a crear cada vez.
+//
+//   /              chat anónimo           ← admin-web/public/chat.html
+//   /ingresar      ingreso único          ← paginas/ingresar.html (identifica y manda a cada quien a lo suyo)
+//   /tramites      empleados              ← paginas/tramites.html
+//   /bandeja       Gestión Humana         ← admin-web/public/bandeja.html
+//   /conocimiento  Gestión Humana         ← admin-web/public/index.html
+//   /sesion.js     sesión compartida      ← admin-web/public/sesion.js
 import { cpSync, mkdirSync, rmSync, readFileSync, writeFileSync } from 'node:fs';
-const origen = new URL('../admin-web/public/', import.meta.url);
+const admin = new URL('../admin-web/public/', import.meta.url);
+const paginas = new URL('./paginas/', import.meta.url);
 const destino = new URL('./public/', import.meta.url);
 rmSync(destino, { recursive: true, force: true });
 mkdirSync(destino, { recursive: true });
-cpSync(new URL('marca/', origen), new URL('marca/', destino), { recursive: true });
+cpSync(new URL('marca/', admin), new URL('marca/', destino), { recursive: true });
 
-// Ninguna página pública puede enlazar a la administración.
-function copiar(desde, nombre, hacia) {
+function copiar(desde, hacia, { publica }) {
   const html = readFileSync(desde, 'utf8');
-  if (/index\.html|\/admin/i.test(html)) throw new Error(`${nombre} enlaza a la administración: revisa antes de publicar.`);
+  // Las páginas públicas (sin sesión) no pueden enlazar directo a las de Gestión Humana:
+  // el único camino es /ingresar, que revisa quién es la persona.
+  if (publica && /index\.html|\/admin|\/conocimiento|\/bandeja/i.test(html)) {
+    throw new Error(`${hacia} enlaza a una página de Gestión Humana: revisa antes de publicar.`);
+  }
   writeFileSync(new URL(hacia, destino), html);
 }
-copiar(new URL('chat.html', origen), 'chat.html', 'index.html');
-copiar(new URL('./paginas/tramites.html', import.meta.url), 'paginas/tramites.html', 'tramites.html');
+copiar(new URL('chat.html', admin), 'index.html', { publica: true });
+copiar(new URL('ingresar.html', paginas), 'ingresar.html', { publica: true });
+copiar(new URL('tramites.html', paginas), 'tramites.html', { publica: false });
+copiar(new URL('bandeja.html', admin), 'bandeja.html', { publica: false });
+copiar(new URL('index.html', admin), 'conocimiento.html', { publica: false });
+copiar(new URL('sesion.js', admin), 'sesion.js', { publica: false });

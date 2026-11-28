@@ -1,4 +1,4 @@
-import { actualizar, borrar, json, errorJson, leerJson } from '../../../lib/servicio.js';
+import { actualizar, borrar, json, errorJson, leerJson } from '../../../../admin-web/lib/servicio.js';
 
 // PUT /api/preguntas/:id → edita una pregunta (mismo id: no se duplica)
 export async function onRequestPut({ request, env, params }) {

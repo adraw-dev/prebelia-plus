@@ -2,17 +2,21 @@
 
 Chatbot que responde dudas de los colaboradores de Prebel (cesantías, créditos, auxilios, licencias, certificados…) por **WhatsApp** y por **web**, usando la base oficial de Gestión Humana (110 preguntas en 14 temas). Antes se llamaba *Quantia*.
 
-- Web publicada: **https://prebelia.pages.dev** (la dirección anterior `quantia-chat.pages.dev` redirige aquí).
+- Web publicada: **https://prebelia.pages.dev** (la dirección anterior `quantia-chat.pages.dev` redirige aquí). Es **un solo sitio** para todos: el chat, el ingreso, los trámites de los empleados y la administración de Gestión Humana.
 - Proyecto del hackathon Estud-IA.
 
 ## Cómo funciona
 
 ```
 Colaborador ──WhatsApp──▶ n8n · Flujo 2 ─┐
-Colaborador ──web────────▶ chat-web (Cloudflare) ──▶ n8n · Flujo 3 ─┤
-                                                                     ├─▶ Agente (OpenAI) ──▶ busca en Qdrant (vectores Gemini)
-Gestión Humana ──▶ admin-web (local) ──▶ Qdrant (carga y edita la base)
+Colaborador ──web: /─────▶ prebelia.pages.dev ──▶ n8n · Flujo 3 ─┤
+                                                                  ├─▶ Agente ──▶ busca en Qdrant (vectores Gemini)
+Cualquiera ──/ingresar──▶ identifica quién es ─┬─▶ empleado: /tramites ──────────────▶ Supabase
+                                               └─▶ Gestión Humana: /bandeja ─────────▶ Supabase
+                                                                   /conocimiento ────▶ Qdrant (carga y edita la base)
 ```
+
+**Base híbrida** (`docs/plan-hibrido.md`): Qdrant guarda el conocimiento del bot; Supabase guarda personas, ingreso y trámites.
 
 | Pieza | Tecnología |
 |---|---|
@@ -25,8 +29,8 @@ Gestión Humana ──▶ admin-web (local) ──▶ Qdrant (carga y edita la b
 
 | Carpeta | Qué hay |
 |---|---|
-| `admin-web/` | Página de administración de la base (Cloudflare Pages + Functions), con login de Gestión Humana (Supabase). **No está publicada.** También contiene `public/chat.html`, la fuente del chat web. |
-| `chat-web/` | Proyecto que publica el chat y la página de **trámites** de los empleados (proyecto Pages `prebelia`). `npm run deploy` copia `admin-web/public/chat.html` como página de inicio y `paginas/tramites.html` como `/tramites`. |
+| `chat-web/` | **El sitio único** (proyecto Pages `prebelia`): toda la API (`functions/api/`), las páginas `/ingresar` y `/tramites` (`paginas/`) y `preparar.mjs`, que arma `public/` con todas las páginas. |
+| `admin-web/` | Fuente de las páginas de Gestión Humana (`/conocimiento`, `/bandeja`), del chat (`chat.html`), de la sesión compartida (`sesion.js`) y de la lógica del servidor (`lib/`). Ya no se publica sola (ver `admin-web/LEEME.md`). |
 | `supabase/` | Esquema, permisos por fila, datos de prueba y pruebas de la base de personas y trámites (ver `supabase/README.md` y `docs/plan-hibrido.md`). |
 | `docs/` | `plan-hibrido.md`: plan de la base híbrida (Qdrant para el conocimiento, Supabase para personas y trámites). |
 | `redireccion-quantia/` | Redirección 301 de la dirección vieja (`quantia-chat`) a la nueva. |
@@ -42,17 +46,17 @@ Gestión Humana ──▶ admin-web (local) ──▶ Qdrant (carga y edita la b
 Requisitos: Node.js 18+, Python 3.11+.
 
 ```bash
-cd admin-web
+cd chat-web
 npm install
-npx wrangler pages dev --port 8788 --ip 127.0.0.1
-# administración: http://127.0.0.1:8788   ·   chat: http://127.0.0.1:8788/chat.html
+npm run dev
+# todo en http://127.0.0.1:8790 : el chat en /, el ingreso en /ingresar
 ```
 
-Las llaves van en `admin-web/.dev.vars` y `chat-web/.dev.vars`. **No están en el repositorio**: copia `admin-web/.dev.vars.example` y llénalo. Son `QDRANT_URL`, `QDRANT_API_KEY`, `GEMINI_API_KEY`, `N8N_CHAT_URL` (Production URL del Chat Trigger del Flujo 3), `SUPABASE_URL` y `SUPABASE_ANON_KEY`. Si alguna se cambia, actualiza los dos archivos y los secretos de Cloudflare.
+Al ingresar, el sitio identifica a la persona: Gestión Humana va a `/bandeja` (y desde ahí a `/conocimiento`) y los empleados a `/tramites`. Las cuentas de prueba están en `supabase/README.md`.
 
-Para probar los trámites de los empleados: `cd chat-web && npm install && npm run dev`, y abre `http://127.0.0.1:8790/tramites`.
+Las llaves van en `chat-web/.dev.vars`. **No están en el repositorio**: copia `chat-web/.dev.vars.example` y llénalo. Son `QDRANT_URL`, `QDRANT_API_KEY`, `GEMINI_API_KEY`, `N8N_CHAT_URL` (Production URL del Chat Trigger del Flujo 3), `SUPABASE_URL` y `SUPABASE_ANON_KEY`. Si alguna se cambia, actualiza el archivo y los secretos de Cloudflare.
 
-## Publicar el chat
+## Publicar el sitio
 
 ```bash
 cd chat-web
@@ -63,7 +67,9 @@ npm run deploy
 
 Los secretos se cargan una vez con `npx wrangler pages secret bulk .dev.vars --project-name prebelia`.
 
-Los trámites (`/tramites`) se apagan sin tocar el chat cambiando `TRAMITES_ACTIVOS` a `"false"`, en `chat-web/wrangler.toml` o en Cloudflare.
+Los trámites (`/tramites`) se apagan sin tocar el chat cambiando `TRAMITES_ACTIVOS` a `"false"`, en `chat-web/wrangler.toml` o en Cloudflare. Gestión Humana sigue pudiendo ingresar.
+
+El proyecto aparte `base-conocimiento-gh` (la administración publicada sola) ya no se usa: si existe en Cloudflare, se puede borrar.
 
 ## Cambiar las instrucciones del agente
 
